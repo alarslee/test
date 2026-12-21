@@ -149,7 +149,6 @@
       cursor: grab;
       user-select: none;
       touch-action: pan-y;
-      /* Prevents WebKit/iOS Safari from hiding <video> inside rounded + transformed containers */
       isolation: isolate;
       -webkit-transform: translateZ(0);
       transform: translateZ(0);
@@ -192,32 +191,40 @@
       transform: translateZ(0);
     }
 
-    /* Fallback Play Button (only visible if phone blocks autoplay) */
+    /* Play Button Overlay (shows over thumbnail if phone blocks autoplay) */
     .video-play-btn {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 64px;
-      height: 64px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
-      border: none;
-      background: rgba(44, 68, 23, 0.85);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: rgba(29, 31, 26, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       color: #ffffff;
       font-size: 24px;
+      padding-left: 4px; /* visually centers the play triangle */
       display: none;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       z-index: 5;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
     .video-play-btn.visible {
       display: flex;
     }
 
-    /* Error message if video codec/file fails on phone */
+    .video-play-btn:active {
+      transform: translate(-50%, -50%) scale(0.92);
+    }
+
+    /* Error message if video codec/file fails */
     .video-error-msg {
       position: absolute;
       inset: 0;
@@ -305,6 +312,7 @@
         <div class="slider-track" id="sliderTrack">
 
           <!-- SLIDE 1: Video -->
+          <!-- Tip: You can replace poster with a screenshot of your video e.g. "images/tobeli-thumb.jpg" -->
           <div class="slide" data-type="video">
             <video
               autoplay
@@ -314,6 +322,7 @@
               x5-playsinline
               x5-video-player-type="h5"
               preload="auto"
+              poster="images/hero-illustration.jpeg"
               src="images/tobeli-new.mp4#t=0.001"
             ></video>
             <button class="video-play-btn" type="button" aria-label="Play video">▶</button>
@@ -383,19 +392,16 @@
         const errorMsg = slide.querySelector('.video-error-msg');
         if (!video) return;
 
-        // Hide play button as soon as video is actually playing
         video.addEventListener('playing', () => {
           if (playBtn) playBtn.classList.remove('visible');
         });
 
-        // Switch to next slide when video finishes
         video.addEventListener('ended', () => {
           if (currentIndex === idx) {
             nextSlide();
           }
         });
 
-        // Show diagnostic if file is missing or codec (e.g. HEVC) is unsupported on phone
         video.addEventListener('error', () => {
           if (playBtn) playBtn.classList.remove('visible');
           if (errorMsg) errorMsg.classList.add('visible');
@@ -403,18 +409,6 @@
             imageTimer = setTimeout(nextSlide, IMAGE_DURATION);
           }
         });
-
-        // Manual play button tap (for phones in Low Power Mode)
-        if (playBtn) {
-          playBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            video.muted = true;
-            video.playsInline = true;
-            video.play().then(() => {
-              playBtn.classList.remove('visible');
-            }).catch(() => {});
-          });
-        }
       });
 
       // 3. Pause/reset inactive videos and clear timer
@@ -449,7 +443,7 @@
               if (playBtn) playBtn.classList.remove('visible');
             })
             .catch(() => {
-              // Phone blocked autoplay (e.g., Low Power Mode or strict mobile WebView)
+              // Autoplay blocked by phone -> show play button over thumbnail
               if (playBtn) playBtn.classList.add('visible');
             });
         }
@@ -466,18 +460,7 @@
           if (video.currentTime > 0 && video.ended) {
             video.currentTime = 0;
           }
-          // Wait until buffered enough if readyState is 0, else play immediately
-          if (video.readyState >= 2) {
-            attemptPlayVideo(video, playBtn);
-          } else {
-            attemptPlayVideo(video, playBtn);
-            video.addEventListener('canplay', function onCanPlay() {
-              video.removeEventListener('canplay', onCanPlay);
-              if (currentIndex === slides.indexOf(activeSlide) && video.paused) {
-                attemptPlayVideo(video, playBtn);
-              }
-            });
-          }
+          attemptPlayVideo(video, playBtn);
         } else {
           imageTimer = setTimeout(nextSlide, IMAGE_DURATION);
         }
@@ -503,16 +486,14 @@
         goToSlide(currentIndex - 1);
       }
 
-      // 6. Manual Drag / Touch Swipe + Tap to Play
+      // 6. Manual Drag / Touch Swipe (using window so native click/touchend still works!)
       viewport.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('.video-play-btn')) return;
         if (e.pointerType === 'mouse' && e.button !== 0) return;
 
         isDragging = true;
         startX = e.clientX;
         currentDeltaX = 0;
         viewport.classList.add('is-dragging');
-        viewport.setPointerCapture(e.pointerId);
 
         if (imageTimer) {
           clearTimeout(imageTimer);
@@ -520,7 +501,7 @@
         }
       });
 
-      viewport.addEventListener('pointermove', (e) => {
+      window.addEventListener('pointermove', (e) => {
         if (!isDragging) return;
         currentDeltaX = e.clientX - startX;
 
@@ -543,32 +524,31 @@
           track.style.transform = `translateX(-${currentIndex * 100}%)`;
           const activeSlide = slides[currentIndex];
           const activeVideo = activeSlide.querySelector('video');
-          const playBtn = activeSlide.querySelector('.video-play-btn');
-
-          if (activeVideo) {
-            // If user tapped (didn't swipe) and video was paused, play it
-            if (Math.abs(currentDeltaX) < 10 && activeVideo.paused) {
-              attemptPlayVideo(activeVideo, playBtn);
-            }
-          } else {
+          if (!activeVideo) {
             imageTimer = setTimeout(nextSlide, IMAGE_DURATION);
           }
         }
       }
 
-      viewport.addEventListener('pointerup', endDrag);
-      viewport.addEventListener('pointercancel', endDrag);
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
 
-      // Unlock video playback on first touch anywhere on the phone screen
-      document.addEventListener('touchstart', function unlockOnTouch() {
+      // 7. Click / Tap ANYWHERE on the page to suddenly play the video
+      function playActiveVideoOnTap() {
+        // Ignore if user just finished a swipe
+        if (Math.abs(currentDeltaX) >= 15) return;
+
         const activeSlide = slides[currentIndex];
         const activeVideo = activeSlide.querySelector('video');
         const playBtn = activeSlide.querySelector('.video-play-btn');
+
         if (activeVideo && activeVideo.paused) {
           attemptPlayVideo(activeVideo, playBtn);
         }
-        document.removeEventListener('touchstart', unlockOnTouch);
-      }, { passive: true });
+      }
+
+      document.addEventListener('click', playActiveVideoOnTap);
+      document.addEventListener('touchend', playActiveVideoOnTap, { passive: true });
 
       // Keyboard arrow support
       document.addEventListener('keydown', (e) => {
