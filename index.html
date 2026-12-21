@@ -130,6 +130,7 @@
 
     /* Right Column: Slider */
     .slider-wrapper {
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -155,6 +156,8 @@
     }
 
     .slider-track {
+      position: absolute;
+      inset: 0;
       display: flex;
       width: 100%;
       height: 100%;
@@ -168,7 +171,7 @@
 
     .slide {
       flex: 0 0 100%;
-      width: 100%;
+      min-width: 100%;
       height: 100%;
       position: relative;
     }
@@ -252,11 +255,15 @@
           <!-- SLIDE 1: Video (plays automatically, switches when finished) -->
           <div class="slide" data-type="video">
             <video
+              autoplay
               muted
               playsinline
+              webkit-playsinline
               preload="auto"
-              src="images/tobeli-new.mp4"
-            ></video>
+              poster="images/hero-illustration.jpeg"
+            >
+              <source src="images/tobeli-new.mp4" type="video/mp4" />
+            </video>
           </div>
 
           <!-- SLIDE 2: Image (stays 2.5s) -->
@@ -324,38 +331,47 @@
         }
       });
 
-      // 3. Clear any running image timer & pause/reset all videos
-      function stopAllMedia() {
+      // 3. Clear image timer & pause/reset all other videos
+      function stopOtherMedia(activeIdx) {
         if (imageTimer) {
           clearTimeout(imageTimer);
           imageTimer = null;
         }
-        slides.forEach((slide) => {
+        slides.forEach((slide, idx) => {
+          if (idx === activeIdx) return;
           const video = slide.querySelector('video');
           if (video) {
             video.pause();
-            video.currentTime = 0;
+            if (video.currentTime > 0) {
+              video.currentTime = 0;
+            }
           }
         });
       }
 
       // 4. Start playback/timer for the active slide
       function activateCurrentSlideMedia() {
-        stopAllMedia();
+        stopOtherMedia(currentIndex);
 
         const activeSlide = slides[currentIndex];
         const video = activeSlide.querySelector('video');
 
         if (video) {
-          video.currentTime = 0;
+          video.muted = true;
+          video.playsInline = true;
+          if (video.currentTime > 0) {
+            video.currentTime = 0;
+          }
+
           const playPromise = video.play();
           if (playPromise !== undefined) {
             playPromise.catch(() => {
-              // Fallback if autoplay is blocked by browser
+              // Fallback if phone Low Power Mode / browser blocks autoplay
               imageTimer = setTimeout(nextSlide, IMAGE_DURATION);
             });
           }
         } else {
+          // Image slide: wait 2.5s then switch
           imageTimer = setTimeout(nextSlide, IMAGE_DURATION);
         }
       }
