@@ -40,6 +40,14 @@
       padding: 40px 24px;
     }
 
+    /* Ensures iOS Safari bubbles click events from anywhere on the page */
+    @media (pointer: coarse) {
+      body {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+    }
+
     .hero {
       max-width: 1120px;
       width: 100%;
@@ -233,7 +241,7 @@
       justify-content: center;
       text-align: center;
       padding: 20px;
-      background: rgba(29, 31, 26, 0.78);
+      background: rgba(29, 31, 26, 0.82);
       color: #ffffff;
       font-size: 13px;
       line-height: 1.5;
@@ -322,13 +330,10 @@
               x5-video-player-type="h5"
               preload="auto"
               poster="images/tobeli-thumb.jpg"
-              src="images/tobeli-new.mp4#t=0.001"
+              src="images/tobeli-new.mp4"
             ></video>
             <button class="video-play-btn" type="button" aria-label="Play video">▶</button>
-            <div class="video-error-msg">
-              Video format not supported on this phone.<br />
-              Please convert <b>tobeli-new.mp4</b> to standard H.264 MP4.
-            </div>
+            <div class="video-error-msg"></div>
           </div>
 
           <!-- SLIDE 2: Image (2.5s) -->
@@ -373,13 +378,17 @@
       let isDragging = false;
       let startX = 0;
       let currentDeltaX = 0;
+      let lastTapTime = 0;
 
       // 1. Create Pagination Dots
       const dots = slides.map((_, idx) => {
         const dot = document.createElement('button');
         dot.className = 'dot' + (idx === 0 ? ' active' : '');
         dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
-        dot.addEventListener('click', () => goToSlide(idx));
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goToSlide(idx);
+        });
         dotsContainer.appendChild(dot);
         return dot;
       });
@@ -393,6 +402,7 @@
 
         video.addEventListener('playing', () => {
           if (playBtn) playBtn.classList.remove('visible');
+          if (errorMsg) errorMsg.classList.remove('visible');
         });
 
         video.addEventListener('ended', () => {
@@ -403,7 +413,10 @@
 
         video.addEventListener('error', () => {
           if (playBtn) playBtn.classList.remove('visible');
-          if (errorMsg) errorMsg.classList.add('visible');
+          if (errorMsg) {
+            errorMsg.innerHTML = 'Cannot play video.<br>Check file path or convert <b>tobeli-new.mp4</b> to H.264 MP4.';
+            errorMsg.classList.add('visible');
+          }
           if (currentIndex === idx) {
             imageTimer = setTimeout(nextSlide, IMAGE_DURATION);
           }
@@ -431,7 +444,7 @@
       }
 
       // 4. Play active slide media
-      function attemptPlayVideo(video, playBtn) {
+      function attemptPlayVideo(video, playBtn, errorMsg, fromUserTap) {
         video.muted = true;
         video.playsInline = true;
 
@@ -441,9 +454,16 @@
             .then(() => {
               if (playBtn) playBtn.classList.remove('visible');
             })
-            .catch(() => {
-              // Autoplay blocked by phone -> show play button over thumbnail
-              if (playBtn) playBtn.classList.add('visible');
+            .catch((err) => {
+              if (fromUserTap && err && err.name === 'NotSupportedError') {
+                if (playBtn) playBtn.classList.remove('visible');
+                if (errorMsg) {
+                  errorMsg.innerHTML = 'Video codec not supported on this phone.<br>Convert <b>tobeli-new.mp4</b> to H.264 MP4.';
+                  errorMsg.classList.add('visible');
+                }
+              } else if (playBtn) {
+                playBtn.classList.add('visible');
+              }
             });
         }
       }
@@ -454,12 +474,13 @@
         const activeSlide = slides[currentIndex];
         const video = activeSlide.querySelector('video');
         const playBtn = activeSlide.querySelector('.video-play-btn');
+        const errorMsg = activeSlide.querySelector('.video-error-msg');
 
         if (video) {
           if (video.currentTime > 0 && video.ended) {
             video.currentTime = 0;
           }
-          attemptPlayVideo(video, playBtn);
+          attemptPlayVideo(video, playBtn, errorMsg, false);
         } else {
           imageTimer = setTimeout(nextSlide, IMAGE_DURATION);
         }
@@ -515,9 +536,12 @@
         isDragging = false;
         viewport.classList.remove('is-dragging');
 
-        if (currentDeltaX <= -SWIPE_THRESHOLD) {
+        const delta = currentDeltaX;
+        currentDeltaX = 0; // Reset so future taps are never blocked
+
+        if (delta <= -SWIPE_THRESHOLD) {
           nextSlide();
-        } else if (currentDeltaX >= SWIPE_THRESHOLD) {
+        } else if (delta >= SWIPE_THRESHOLD) {
           prevSlide();
         } else {
           track.style.transform = `translateX(-${currentIndex * 100}%)`;
@@ -532,21 +556,24 @@
       window.addEventListener('pointerup', endDrag);
       window.addEventListener('pointercancel', endDrag);
 
-      // 7. Click / Tap ANYWHERE on the page to suddenly play the video
+      // 7. Click / Tap ANYWHERE on the page to play the video
       function playActiveVideoOnTap() {
-        if (Math.abs(currentDeltaX) >= 15) return;
+        const now = Date.now();
+        if (now - lastTapTime < 250) return; // Prevent double firing from touchend + click
+        lastTapTime = now;
 
         const activeSlide = slides[currentIndex];
         const activeVideo = activeSlide.querySelector('video');
         const playBtn = activeSlide.querySelector('.video-play-btn');
+        const errorMsg = activeSlide.querySelector('.video-error-msg');
 
         if (activeVideo && activeVideo.paused) {
-          attemptPlayVideo(activeVideo, playBtn);
+          attemptPlayVideo(activeVideo, playBtn, errorMsg, true);
         }
       }
 
-      document.addEventListener('click', playActiveVideoOnTap);
       document.addEventListener('touchend', playActiveVideoOnTap, { passive: true });
+      document.addEventListener('click', playActiveVideoOnTap);
 
       // Keyboard arrow support
       document.addEventListener('keydown', (e) => {
