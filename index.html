@@ -149,6 +149,10 @@
       cursor: grab;
       user-select: none;
       touch-action: pan-y;
+      /* Prevents WebKit/iOS Safari from hiding <video> inside rounded + transformed containers */
+      isolation: isolate;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
     }
 
     .slider-viewport.is-dragging {
@@ -174,6 +178,7 @@
       min-width: 100%;
       height: 100%;
       position: relative;
+      overflow: hidden;
     }
 
     .slide img,
@@ -183,6 +188,53 @@
       object-fit: cover;
       display: block;
       pointer-events: none;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+    }
+
+    /* Fallback Play Button (only visible if phone blocks autoplay) */
+    .video-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(44, 68, 23, 0.85);
+      color: #ffffff;
+      font-size: 24px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .video-play-btn.visible {
+      display: flex;
+    }
+
+    /* Error message if video codec/file fails on phone */
+    .video-error-msg {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: rgba(29, 31, 26, 0.78);
+      color: #ffffff;
+      font-size: 13px;
+      line-height: 1.5;
+      z-index: 6;
+    }
+
+    .video-error-msg.visible {
+      display: flex;
     }
 
     /* Pagination Dots */
@@ -252,21 +304,26 @@
       <div class="slider-viewport" id="sliderViewport">
         <div class="slider-track" id="sliderTrack">
 
-          <!-- SLIDE 1: Video (plays automatically, switches when finished) -->
+          <!-- SLIDE 1: Video -->
           <div class="slide" data-type="video">
             <video
               autoplay
               muted
               playsinline
               webkit-playsinline
+              x5-playsinline
+              x5-video-player-type="h5"
               preload="auto"
-              poster="images/hero-illustration.jpeg"
-            >
-              <source src="images/tobeli-new.mp4" type="video/mp4" />
-            </video>
+              src="images/tobeli-new.mp4#t=0.001"
+            ></video>
+            <button class="video-play-btn" type="button" aria-label="Play video">▶</button>
+            <div class="video-error-msg">
+              Video format not supported on this phone.<br />
+              Please convert <b>tobeli-new.mp4</b> to standard H.264 MP4.
+            </div>
           </div>
 
-          <!-- SLIDE 2: Image (stays 2.5s) -->
+          <!-- SLIDE 2: Image (2.5s) -->
           <div class="slide" data-type="image">
             <img
               src="images/hero-illustration.jpeg"
@@ -275,7 +332,7 @@
             />
           </div>
 
-          <!-- SLIDE 3: Image (stays 2.5s) -->
+          <!-- SLIDE 3: Image (2.5s) -->
           <div class="slide" data-type="image">
             <img
               src="images/mk.jpeg"
@@ -319,19 +376,48 @@
         return dot;
       });
 
-      // 2. Attach 'ended' listener to all videos
+      // 2. Setup video listeners
       slides.forEach((slide, idx) => {
         const video = slide.querySelector('video');
-        if (video) {
-          video.addEventListener('ended', () => {
-            if (currentIndex === idx) {
-              nextSlide();
-            }
+        const playBtn = slide.querySelector('.video-play-btn');
+        const errorMsg = slide.querySelector('.video-error-msg');
+        if (!video) return;
+
+        // Hide play button as soon as video is actually playing
+        video.addEventListener('playing', () => {
+          if (playBtn) playBtn.classList.remove('visible');
+        });
+
+        // Switch to next slide when video finishes
+        video.addEventListener('ended', () => {
+          if (currentIndex === idx) {
+            nextSlide();
+          }
+        });
+
+        // Show diagnostic if file is missing or codec (e.g. HEVC) is unsupported on phone
+        video.addEventListener('error', () => {
+          if (playBtn) playBtn.classList.remove('visible');
+          if (errorMsg) errorMsg.classList.add('visible');
+          if (currentIndex === idx) {
+            imageTimer = setTimeout(nextSlide, IMAGE_DURATION);
+          }
+        });
+
+        // Manual play button tap (for phones in Low Power Mode)
+        if (playBtn) {
+          playBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            video.muted = true;
+            video.playsInline = true;
+            video.play().then(() => {
+              playBtn.classList.remove('visible');
+            }).catch(() => {});
           });
         }
       });
 
-      // 3. Clear image timer & pause/reset all other videos
+      // 3. Pause/reset inactive videos and clear timer
       function stopOtherMedia(activeIdx) {
         if (imageTimer) {
           clearTimeout(imageTimer);
@@ -340,6 +426,8 @@
         slides.forEach((slide, idx) => {
           if (idx === activeIdx) return;
           const video = slide.querySelector('video');
+          const playBtn = slide.querySelector('.video-play-btn');
+          if (playBtn) playBtn.classList.remove('visible');
           if (video) {
             video.pause();
             if (video.currentTime > 0) {
@@ -349,34 +437,53 @@
         });
       }
 
-      // 4. Start playback/timer for the active slide
+      // 4. Play active slide media
+      function attemptPlayVideo(video, playBtn) {
+        video.muted = true;
+        video.playsInline = true;
+
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              if (playBtn) playBtn.classList.remove('visible');
+            })
+            .catch(() => {
+              // Phone blocked autoplay (e.g., Low Power Mode or strict mobile WebView)
+              if (playBtn) playBtn.classList.add('visible');
+            });
+        }
+      }
+
       function activateCurrentSlideMedia() {
         stopOtherMedia(currentIndex);
 
         const activeSlide = slides[currentIndex];
         const video = activeSlide.querySelector('video');
+        const playBtn = activeSlide.querySelector('.video-play-btn');
 
         if (video) {
-          video.muted = true;
-          video.playsInline = true;
-          if (video.currentTime > 0) {
+          if (video.currentTime > 0 && video.ended) {
             video.currentTime = 0;
           }
-
-          const playPromise = video.play();
-          if (playPromise !== undefined) {
-            playPromise.catch(() => {
-              // Fallback if phone Low Power Mode / browser blocks autoplay
-              imageTimer = setTimeout(nextSlide, IMAGE_DURATION);
+          // Wait until buffered enough if readyState is 0, else play immediately
+          if (video.readyState >= 2) {
+            attemptPlayVideo(video, playBtn);
+          } else {
+            attemptPlayVideo(video, playBtn);
+            video.addEventListener('canplay', function onCanPlay() {
+              video.removeEventListener('canplay', onCanPlay);
+              if (currentIndex === slides.indexOf(activeSlide) && video.paused) {
+                attemptPlayVideo(video, playBtn);
+              }
             });
           }
         } else {
-          // Image slide: wait 2.5s then switch
           imageTimer = setTimeout(nextSlide, IMAGE_DURATION);
         }
       }
 
-      // 5. Navigate to a slide (with looping)
+      // 5. Navigate to slide (looping)
       function goToSlide(index) {
         currentIndex = ((index % totalSlides) + totalSlides) % totalSlides;
         track.style.transform = `translateX(-${currentIndex * 100}%)`;
@@ -396,8 +503,9 @@
         goToSlide(currentIndex - 1);
       }
 
-      // 6. Manual Drag / Touch Swipe
+      // 6. Manual Drag / Touch Swipe + Tap to Play
       viewport.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.video-play-btn')) return;
         if (e.pointerType === 'mouse' && e.button !== 0) return;
 
         isDragging = true;
@@ -433,8 +541,16 @@
           prevSlide();
         } else {
           track.style.transform = `translateX(-${currentIndex * 100}%)`;
-          const activeVideo = slides[currentIndex].querySelector('video');
-          if (!activeVideo) {
+          const activeSlide = slides[currentIndex];
+          const activeVideo = activeSlide.querySelector('video');
+          const playBtn = activeSlide.querySelector('.video-play-btn');
+
+          if (activeVideo) {
+            // If user tapped (didn't swipe) and video was paused, play it
+            if (Math.abs(currentDeltaX) < 10 && activeVideo.paused) {
+              attemptPlayVideo(activeVideo, playBtn);
+            }
+          } else {
             imageTimer = setTimeout(nextSlide, IMAGE_DURATION);
           }
         }
@@ -443,13 +559,24 @@
       viewport.addEventListener('pointerup', endDrag);
       viewport.addEventListener('pointercancel', endDrag);
 
+      // Unlock video playback on first touch anywhere on the phone screen
+      document.addEventListener('touchstart', function unlockOnTouch() {
+        const activeSlide = slides[currentIndex];
+        const activeVideo = activeSlide.querySelector('video');
+        const playBtn = activeSlide.querySelector('.video-play-btn');
+        if (activeVideo && activeVideo.paused) {
+          attemptPlayVideo(activeVideo, playBtn);
+        }
+        document.removeEventListener('touchstart', unlockOnTouch);
+      }, { passive: true });
+
       // Keyboard arrow support
       document.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight') nextSlide();
         if (e.key === 'ArrowLeft') prevSlide();
       });
 
-      // Start on Slide 1 (images/tobeli-new.mp4)
+      // Start on Slide 1
       goToSlide(0);
     })();
   </script>
