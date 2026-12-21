@@ -206,7 +206,7 @@
       -webkit-backdrop-filter: blur(6px);
       color: #ffffff;
       font-size: 24px;
-      padding-left: 4px; /* visually centers the play triangle */
+      padding-left: 4px;
       display: none;
       align-items: center;
       justify-content: center;
@@ -311,8 +311,7 @@
       <div class="slider-viewport" id="sliderViewport">
         <div class="slider-track" id="sliderTrack">
 
-          <!-- SLIDE 1: Video -->
-          <!-- Tip: You can replace poster with a screenshot of your video e.g. "images/tobeli-thumb.jpg" -->
+          <!-- SLIDE 1: Video with thumbnail -->
           <div class="slide" data-type="video">
             <video
               autoplay
@@ -322,7 +321,7 @@
               x5-playsinline
               x5-video-player-type="h5"
               preload="auto"
-              poster="images/hero-illustration.jpeg"
+              poster="images/tobeli-thumb.jpg"
               src="images/tobeli-new.mp4#t=0.001"
             ></video>
             <button class="video-play-btn" type="button" aria-label="Play video">▶</button>
@@ -486,7 +485,7 @@
         goToSlide(currentIndex - 1);
       }
 
-      // 6. Manual Drag / Touch Swipe (using window so native click/touchend still works!)
+      // 6. Manual Drag / Touch Swipe
       viewport.addEventListener('pointerdown', (e) => {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
 
@@ -535,7 +534,6 @@
 
       // 7. Click / Tap ANYWHERE on the page to suddenly play the video
       function playActiveVideoOnTap() {
-        // Ignore if user just finished a swipe
         if (Math.abs(currentDeltaX) >= 15) return;
 
         const activeSlide = slides[currentIndex];
