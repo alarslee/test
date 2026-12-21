@@ -1512,7 +1512,7 @@
             tryWebpFallback(v, slide && slide.src);
             if (!heroPaused && v._isActiveHero && n > 1) {
               clearTimeout(heroAutoTimer);
-              heroAutoTimer = setTimeout(advanceHeroSlide, 2500);
+              heroAutoTimer = setTimeout(advanceHeroSlide, 1500);
             }
           };
 
@@ -1543,7 +1543,7 @@
       });
 
       if (!activeHasVideo && !heroPaused && n > 1) {
-        heroAutoTimer = setTimeout(advanceHeroSlide, 2500);
+        heroAutoTimer = setTimeout(advanceHeroSlide, 1500);
       }
     }
 
@@ -1572,7 +1572,7 @@
           });
         }
       } else {
-        heroAutoTimer = setTimeout(advanceHeroSlide, 2500);
+        heroAutoTimer = setTimeout(advanceHeroSlide, 1500);
       }
     }
 
