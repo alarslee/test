@@ -1,596 +1,2021 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Piu Matcha — Ceremonial Matcha</title>
+  <title>piu matcha — home café Bogor</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: DM Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-color: #eaf0dc;
-      --text-dark: #1d1f1a;
-      --text-muted: #34392e;
-      --badge-bg: #f6dec8;
-      --badge-border: #e3c8b0;
-      --btn-green: #2c4417;
-      --btn-green-hover: #213410;
-      --btn-pink: #f5b8cb;
-      --btn-pink-border: #cf96a8;
-      --btn-pink-hover: #efa7be;
-      --dot-inactive: #b8c0aa;
+      --green-deep: #2B4712;
+      --green-olive: #496F1A;
+      --green-matcha: #82B330;
+      --green-sage: #E8F0DA;
+      --cream: #FAFBF6;
+      --peach: #F6DFC9;
+      --pink: #EDA5BA;
+      --ink: #1E201D;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-dark);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 40px 24px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      background-color: var(--green-matcha);
+      color: var(--ink);
+      font-size: 17px;
     }
-
-    /* Ensures iOS Safari bubbles click events from anywhere on the page */
     @media (pointer: coarse) {
       body {
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
       }
     }
-
-    .hero {
-      max-width: 1120px;
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      align-items: center;
-      gap: 48px;
+    section[id] {
+      scroll-margin-top: 68px;
     }
-
-    /* Left Column */
-    .hero-content {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .badge {
-      display: inline-block;
-      background-color: var(--badge-bg);
-      border: 1px solid var(--badge-border);
-      color: var(--text-dark);
-      font-size: 13px;
+    .font-brand {
+      font-family: 'DM Sans', sans-serif;
       font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 999px;
-      margin-bottom: 24px;
     }
 
-    .hero-title {
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.04em;
-      margin-bottom: 22px;
-      max-width: 520px;
-    }
-
-    .hero-subtitle {
-      font-size: 17px;
-      line-height: 1.6;
-      color: var(--text-muted);
-      margin-bottom: 32px;
-      font-weight: 500;
-    }
-
-    .cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 28px;
-      border-radius: 999px;
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background-color: var(--btn-green);
-      color: #ffffff;
-      border: 1px solid var(--btn-green);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--btn-green-hover);
-    }
-
-    .btn-secondary {
-      background-color: var(--btn-pink);
-      color: var(--text-dark);
-      border: 1px solid var(--btn-pink-border);
-    }
-
-    .btn-secondary:hover {
-      background-color: var(--btn-pink-hover);
-    }
-
-    /* Right Column: Slider */
-    .slider-wrapper {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .slider-viewport {
+    /* Directional underline: enters left -> right, exits -> right */
+    .nav-link {
       position: relative;
-      width: 100%;
-      max-width: 360px;
-      aspect-ratio: 9 / 15;
-      border-radius: 28px;
-      overflow: hidden;
-      box-shadow: 0 20px 45px rgba(34, 48, 22, 0.14);
-      background-color: #dce4cd;
-      cursor: grab;
-      user-select: none;
-      touch-action: pan-y;
-      isolation: isolate;
-      -webkit-transform: translateZ(0);
-      transform: translateZ(0);
+      display: inline-block;
+      padding-bottom: 5px;
     }
-
-    .slider-viewport.is-dragging {
-      cursor: grabbing;
-    }
-
-    .slider-track {
+    .nav-link::after {
+      content: "";
       position: absolute;
-      inset: 0;
-      display: flex;
+      left: 0;
+      bottom: 0;
       width: 100%;
-      height: 100%;
-      transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+      height: 4px;
+      background-color: var(--green-deep);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    @keyframes infiniteMarquee {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .marquee-infinite {
+      display: flex;
+      width: max-content;
+      animation: infiniteMarquee 35s linear infinite;
       will-change: transform;
     }
-
-    .slider-viewport.is-dragging .slider-track {
-      transition: none;
+    .marquee-infinite:hover {
+      animation-play-state: paused;
     }
 
-    .slide {
-      flex: 0 0 100%;
-      min-width: 100%;
-      height: 100%;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .slide img,
-    .slide video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      pointer-events: none;
-      -webkit-transform: translateZ(0);
-      transform: translateZ(0);
-    }
-
-    /* Play Button Overlay (shows over thumbnail if phone blocks autoplay) */
-    .video-play-btn {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      background: rgba(29, 31, 26, 0.55);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      color: #ffffff;
-      font-size: 24px;
-      padding-left: 4px;
+    .no-scrollbar::-webkit-scrollbar {
       display: none;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 5;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-      transition: transform 0.2s ease, background 0.2s ease;
     }
-
-    .video-play-btn.visible {
-      display: flex;
-    }
-
-    .video-play-btn:active {
-      transform: translate(-50%, -50%) scale(0.92);
-    }
-
-    /* Error message if video codec/file fails */
-    .video-error-msg {
-      position: absolute;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-      background: rgba(29, 31, 26, 0.82);
-      color: #ffffff;
-      font-size: 13px;
-      line-height: 1.5;
-      z-index: 6;
-    }
-
-    .video-error-msg.visible {
-      display: flex;
-    }
-
-    /* Pagination Dots */
-    .slider-dots {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      border: none;
-      background-color: var(--dot-inactive);
-      cursor: pointer;
-      padding: 0;
-      transition: background-color 0.25s ease, transform 0.25s ease;
-    }
-
-    .dot.active {
-      background-color: var(--btn-green);
-      transform: scale(1.15);
-    }
-
-    /* Responsive */
-    @media (max-width: 860px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .hero-content {
-        align-items: center;
-      }
-
-      .cta-group {
-        justify-content: center;
-      }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
   </style>
 </head>
-<body>
+<body class="m-0 p-0">
 
-  <main class="hero">
-    <!-- Left Content -->
-    <section class="hero-content">
-      <span class="badge">100% Marukyu Koyamaen Ceremonial Matcha</span>
-
-      <h1 class="hero-title">for piu-pel in their own little world</h1>
-
-      <p class="hero-subtitle">
-        whisked the way you like it<br />
-        customize your cup and order directly via whatsapp
-      </p>
-
-      <div class="cta-group">
-        <a href="#order" class="btn btn-primary">Order Now</a>
-        <a href="#menu" class="btn btn-secondary">Menu Overview ↗</a>
+  <!-- TOP NAVBAR (#82B330): Logo Left | Menu Center | Status + Order Right -->
+  <header class="sticky top-0 z-30 bg-[#82B330]/95 backdrop-blur border-b border-[#1E201D]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between sm:grid sm:grid-cols-[1fr_auto_1fr] gap-3 md:gap-4">
+      
+      <!-- LEFT: Brand Logo (Desktop & Mobile) -->
+      <div class="flex items-center justify-self-start">
+        <a href="#" class="flex items-center">
+          <img src="images/logo.png" alt="piu matcha" class="h-9 sm:h-10 md:h-11 w-auto object-contain" onerror="fallbackLogo(this, 'text-2xl md:text-3xl')" />
+        </a>
       </div>
-    </section>
 
-    <!-- Right Media Slider -->
-    <section class="slider-wrapper" aria-label="Featured drinks slider">
-      <div class="slider-viewport" id="sliderViewport">
-        <div class="slider-track" id="sliderTrack">
+      <!-- CENTER: Desktop Menu Links -->
+      <nav class="hidden sm:flex items-center justify-center gap-4 md:gap-7 text-sm md:text-base font-semibold text-[#1E201D] whitespace-nowrap">
+        <a href="#menu" class="nav-link hover:text-[#2B4712] transition-colors">Menu</a>
+        <a href="#about" class="nav-link hover:text-[#2B4712] transition-colors">About Us</a>
+        <a href="#re-piu" class="nav-link hover:text-[#2B4712] transition-colors">Re-piu</a>
+        <a href="#find-us" class="nav-link hover:text-[#2B4712] transition-colors">Find Us</a>
+      </nav>
 
-          <!-- SLIDE 1: Video with thumbnail -->
-          <div class="slide" data-type="video">
-            <video
-              autoplay
-              muted
-              playsinline
-              webkit-playsinline
-              x5-playsinline
-              x5-video-player-type="h5"
-              preload="auto"
-              poster="images/tobeli-thumb.jpg"
-              src="images/tobeli-new.mp4"
-            ></video>
-            <button class="video-play-btn" type="button" aria-label="Play video">▶</button>
-            <div class="video-error-msg"></div>
+      <!-- RIGHT: Clickable Status Pill + Order Now + Mobile Hamburger -->
+      <div class="flex items-center justify-end justify-self-end gap-2 sm:gap-2.5 md:gap-3">
+        <div id="status-hours-wrap" class="relative shrink-0">
+          <button type="button" id="store-status-pill" onclick="toggleStatusHours(event)" aria-expanded="false" aria-controls="status-hours-popover"
+            class="flex items-center gap-1.5 bg-[#FAFBF6]/95 hover:bg-white border border-[#1E201D]/10 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-semibold shadow-xs cursor-pointer transition select-none">
+            <span id="status-dot" class="w-2 h-2 rounded-full bg-[#496F1A] animate-pulse shrink-0"></span>
+            <span id="status-text" class="text-[#2B4712] text-[11px] sm:text-xs font-semibold whitespace-nowrap">Open</span>
+            <svg id="status-chevron" class="w-3 h-3 text-[#1E201D]/60 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+
+        <a href="#menu" class="hidden sm:flex bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] text-sm md:text-base font-semibold px-4 md:px-5 py-2 rounded-full items-center shadow-sm transition shrink-0 whitespace-nowrap">
+          Order Now
+        </a>
+
+        <button onclick="toggleMobileNav()" aria-label="Open menu" class="sm:hidden p-1.5 text-[#1E201D] hover:text-[#2B4712] font-semibold">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- OPENING HOURS POPOVER -->
+      <div id="status-hours-popover" class="hidden absolute top-full right-4 sm:right-5 mt-2 z-40 w-[calc(100vw-32px)] max-w-xs bg-[#FAFBF6] rounded-3xl shadow-2xl border border-[#1E201D]/15 overflow-hidden">
+        <div class="px-4 py-3 bg-[#E8F0DA] border-b border-[#1E201D]/10 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] font-semibold tracking-widest uppercase text-[#496F1A] leading-tight">OPENING HOURS</p>
+            <p class="text-xs font-normal text-[#1E201D]/70 leading-tight">Bogor home café • WIB</p>
           </div>
+          <button type="button" onclick="closeStatusHours()" aria-label="Close hours" class="w-7 h-7 rounded-full bg-[#1E201D]/5 hover:bg-[#1E201D]/10 text-[#1E201D] font-semibold flex items-center justify-center text-lg leading-none transition">&times;</button>
+        </div>
+        <div id="status-hours-list" class="p-3 space-y-1.5"></div>
+        <div class="px-4 py-2.5 bg-white border-t border-[#1E201D]/10 text-center text-xs font-normal text-[#1E201D]/75">
+          other hours? <button type="button" onclick="closeStatusHours(); openDirectWhatsApp();" class="underline font-semibold text-[#2B4712] hover:text-[#496F1A]">chat via whatsapp</button>
+        </div>
+      </div>
+    </div>
 
-          <!-- SLIDE 2: Image (2.5s) -->
-          <div class="slide" data-type="image">
-            <img
-              src="images/hero-illustration.jpeg"
-              alt="Hero Illustration"
-              draggable="false"
-            />
-          </div>
+    <!-- Mobile Dropdown Links -->
+    <div id="mobile-nav" class="hidden sm:hidden bg-[#82B330] border-t border-[#1E201D]/10 px-5 py-3 flex justify-around text-sm font-semibold text-[#1E201D]">
+      <a href="#menu" onclick="toggleMobileNav()" class="hover:text-[#2B4712]">Menu</a>
+      <a href="#about" onclick="toggleMobileNav()" class="hover:text-[#2B4712]">About Us</a>
+      <a href="#re-piu" onclick="toggleMobileNav()" class="hover:text-[#2B4712]">Re-piu</a>
+      <a href="#find-us" onclick="toggleMobileNav()" class="hover:text-[#2B4712]">Find Us</a>
+      <button onclick="toggleMobileNav(); isWeekendByRequest() ? openWeekendModal('') : openCartModal();" class="text-[#2B4712] font-semibold">My Order</button>
+    </div>
+  </header>
 
-          <!-- SLIDE 3: Image (2.5s) -->
-          <div class="slide" data-type="image">
-            <img
-              src="images/mk.jpeg"
-              alt="Marukyu Koyamaen Matcha"
-              draggable="false"
-            />
-          </div>
+  <!-- HERO SECTION (#E8F0DA) -->
+  <section class="bg-[#E8F0DA] px-5 py-10 md:py-0 md:min-h-[calc(100vh-73px-38px)] flex items-center justify-center">
+    <div class="max-w-6xl w-full mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center py-6 md:py-10">
+      <div>
+        <div class="inline-flex items-center bg-[#F6DFC9] border border-[#1E201D]/10 text-[#1E201D] text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full mb-4 sm:mb-6 shadow-sm">
+          <span>100% Marukyu Koyamaen Ceremonial Matcha</span>
+        </div>
 
+        <h1 class="font-brand font-semibold text-4xl sm:text-5xl lg:text-6xl leading-[1.1] text-[#1E201D] mb-3 sm:mb-5 lowercase tracking-tight">
+          for piu-pel in their own little world
+        </h1>
+        <p class="font-normal text-[#1E201D]/85 text-base md:text-lg mb-6 sm:mb-8 lowercase leading-relaxed max-w-lg">
+          whisked the way you like it<br>
+          customize your cup and order directly via whatsapp
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#menu" class="bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] px-8 py-3.5 rounded-full text-base font-semibold shadow-sm transition">
+            Order Now
+          </a>
+          <button onclick="openMenuOverviewModal()" class="bg-[#EDA5BA]/85 hover:bg-[#EDA5BA] border border-[#1E201D]/15 text-[#1E201D] px-7 py-3.5 rounded-full text-base font-semibold transition flex items-center gap-1.5 shadow-2xs">
+            <span>Menu Overview</span>
+            <span class="text-xs">↗</span>
+          </button>
         </div>
       </div>
 
-      <!-- Dots generated automatically by JS -->
-      <div class="slider-dots" id="sliderDots"></div>
-    </section>
-  </main>
+      <!-- TRUE SLIDING HERO (MANUAL DRAG/SWIPE/TRACKPAD 1:1 + AUTO-SLIDE) -->
+      <div class="flex flex-col items-center justify-center w-full">
+        <div id="hero-slider" class="relative w-full max-w-lg lg:max-w-xl overflow-hidden py-3 select-none cursor-grab active:cursor-grabbing" style="isolation: isolate; -webkit-transform: translateZ(0); transform: translateZ(0);">
+          <div id="hero-track" class="flex will-change-transform">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div id="hero-dots" class="flex items-center gap-2 mt-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCROLLING MARQUEE STRIP (#1E201D) -->
+  <div class="bg-[#1E201D] text-[#E8F0DA] py-2.5 overflow-hidden border-y border-[#1E201D]/10 select-none">
+    <div class="marquee-infinite text-xs sm:text-sm tracking-widest font-semibold uppercase">
+      <div class="flex items-center gap-6 shrink-0 pr-6">
+        <span>HOME CAFE</span>
+        <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
+        <span>BOGOR</span>
+        <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
+        <span class="italic text-[#EDA5BA]">"PIU PIU PIU"</span>
+        <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
+        <span>HOME CAFE</span>
+        <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
+        <span>BOGOR</span>
+        <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
+        <span class="italic text-[#EDA5BA]">"PIU PIU PIU"</span>
+        <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
+        <span>HOME CAFE</span>
+        <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
+        <span>BOGOR</span>
+        <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
+        <span class="italic text-[#EDA5BA]">"PIU PIU PIU"</span>
+        <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
+      </div>
+
+      <div class="flex items-center gap-6 shrink-0 pr-6" aria-hidden="true">
+        <span>HOME CAFE</span>
+        <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
+        <span>BOGOR</span>
+        <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
+        <span class="italic text-[#EDA5BA]">"PIU PIU PIU"</span>
+        <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
+        <span>HOME CAFE</span>
+        <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
+        <span>BOGOR</span>
+        <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
+        <span class="italic text-[#EDA5BA]">"PIU PIU PIU"</span>
+        <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
+        <span>HOME CAFE</span>
+        <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
+        <span>BOGOR</span>
+        <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
+        <span class="italic text-[#EDA5BA]">"PIU PIU PIU"</span>
+        <img src="images/chasen.png" alt="chasen" class="w-4 h-4 object-contain brightness-0 invert opacity-90" onerror="this.outerHTML='✦'" />
+      </div>
+    </div>
+  </div>
+
+  <!-- MENU SECTION (#FAFBF6) -->
+  <section id="menu" class="bg-[#FAFBF6] py-12 sm:py-16 px-4 sm:px-5">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-6 sm:mb-8">
+        <p class="text-xs tracking-widest uppercase text-[#496F1A] font-semibold mb-1 sm:mb-2">— OUR MENU —</p>
+        <h2 class="font-brand font-semibold text-3xl md:text-4xl lowercase text-[#1E201D] tracking-tight">did someone say matcha?</h2>
+      </div>
+
+      <!-- SEARCH BAR -->
+      <div class="max-w-md mx-auto mb-6">
+        <div class="relative">
+          <input 
+            type="text" 
+            id="search-input" 
+            oninput="handleSearch(this.value)"
+            placeholder="Search menu (e.g. matcha, chocolate, coffee)..." 
+            class="w-full bg-white border border-[#1E201D]/15 rounded-full pl-11 pr-4 py-2.5 text-sm font-normal text-[#1E201D] placeholder-[#1E201D]/50 focus:outline-none focus:border-[#82B330] focus:ring-1 focus:ring-[#82B330] shadow-xs transition"
+          />
+          <svg class="w-4 h-4 text-[#1E201D]/50 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- CATEGORY TABS -->
+      <div id="category-tabs" class="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-6 sm:mb-10 bg-[#E8F0DA] p-1.5 sm:p-2 rounded-full w-fit mx-auto border border-[#82B330]/35"></div>
+
+      <!-- PRODUCT GRID -->
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT US SECTION (#E8F0DA) -->
+  <section id="about" class="bg-[#E8F0DA] py-14 sm:py-16 px-5 border-t border-[#1E201D]/10">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+      <div class="flex justify-center">
+        <img src="images/about-illustration.jpeg" alt="about piu matcha" class="w-full max-w-md rounded-3xl object-contain drop-shadow-sm" />
+      </div>
+
+      <div class="p-2 sm:p-4">
+        <p class="text-xs tracking-widest uppercase text-[#496F1A] font-semibold mb-2">— ABOUT US —</p>
+        <h2 class="font-brand font-semibold text-3xl sm:text-4xl mb-5 lowercase text-[#1E201D] tracking-tight">hi, i’m piu!</h2>
+        <div class="space-y-4 text-base sm:text-lg font-normal text-[#1E201D]/90 leading-relaxed mb-7">
+          <p>
+            to be honest, piu didn’t start with a big business plan—it started casually at home in Bogor, just me wanting to share one matcha recipe i really loved, with zero big expectations
+          </p>
+          <p>
+            after lots of nervous taste tests, messy pours, worrying about ice melting too fast, making silly stories for the cup sleeves, and unexpected love from piu-pel in Bogor who helped shape every detail, piu finally came to life
+          </p>
+          <p class="font-medium text-[#1E201D]">
+            putting a lot of heart into tiny details for every piu-pel &lt;3
+          </p>
+        </div>
+
+        <div class="pt-5 border-t border-[#1E201D]/10 flex flex-wrap gap-2.5">
+          <a href="https://instagram.com/piu.matcha" target="_blank" rel="noopener noreferrer" 
+            class="inline-flex items-center gap-1.5 bg-[#F6DFC9] hover:bg-[#FAFBF6] border border-[#1E201D]/15 text-[#1E201D] text-sm sm:text-base font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
+            <span>Instagram</span><span class="text-xs">↗</span>
+          </a>
+          <a href="https://threads.net/@piu.matcha" target="_blank" rel="noopener noreferrer" 
+            class="inline-flex items-center gap-1.5 bg-[#F6DFC9] hover:bg-[#FAFBF6] border border-[#1E201D]/15 text-[#1E201D] text-sm sm:text-base font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
+            <span>Threads</span><span class="text-xs">↗</span>
+          </a>
+          <a href="https://tiktok.com/@piu.matcha" target="_blank" rel="noopener noreferrer" 
+            class="inline-flex items-center gap-1.5 bg-[#F6DFC9] hover:bg-[#FAFBF6] border border-[#1E201D]/15 text-[#1E201D] text-sm sm:text-base font-semibold px-4 py-2 rounded-2xl shadow-xs transition">
+            <span>TikTok</span><span class="text-xs">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RE-PIU SECTION (#FAFBF6) -->
+  <section id="re-piu" class="bg-[#FAFBF6] py-14 sm:py-16 border-t border-[#1E201D]/10 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-8">
+        <div>
+          <p class="text-xs font-semibold tracking-widest text-[#496F1A] uppercase mb-1">RE-PIU FROM PIU-PEL</p>
+          <h2 class="font-brand font-semibold text-3xl sm:text-4xl text-[#1E201D] lowercase tracking-tight">real sips, honest words</h2>
+        </div>
+        <p class="text-xs sm:text-sm font-normal text-[#1E201D]/70">
+          tag <span class="font-medium text-[#1E201D]">@piu.matcha</span> so piu-pel can see your cozy cup moments!
+        </p>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto md:px-5">
+      <div id="re-piu-slider" style="touch-action: pan-y;" class="relative overflow-hidden py-2 cursor-grab active:cursor-grabbing select-none">
+        <div id="re-piu-track" class="flex items-stretch will-change-transform"></div>
+      </div>
+    </div>
+
+    <!-- GOOGLE REVIEWS CTA -->
+    <div class="max-w-4xl mx-auto px-5 mt-10 text-center">
+      <p class="font-semibold text-base sm:text-lg text-[#1E201D] mb-4 sm:whitespace-nowrap">
+        leave a google review so more matcha lovers in Bogor can find piu!
+      </p>
+      <a id="google-review-link" href="https://www.google.com/maps/search/?api=1&query=piu+matcha+Komp.+BPPB+Perum.+Selakopi+Hijau+B1+Bogor+Barat" target="_blank" rel="noopener noreferrer"
+        class="inline-flex items-center justify-center bg-[#F6DFC9] hover:bg-[#EDA5BA]/55 border border-[#1E201D]/10 px-7 py-4 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+        <img src="images/google-reviews.png" alt="Google Reviews 5 stars" class="h-14 sm:h-16 w-auto object-contain" />
+      </a>
+    </div>
+  </section>
+
+  <!-- FIND US (MAP + CARD) & OPENING HOURS (#E8F0DA) -->
+  <section id="find-us" class="bg-[#E8F0DA] pt-14 pb-12 px-5 border-t border-[#1E201D]/10">
+    <div class="max-w-5xl mx-auto space-y-10">
+
+      <!-- SIDE-BY-SIDE: GOOGLE MAPS (LEFT) + FIND US (RIGHT) -->
+      <div class="bg-[#FAFBF6] rounded-3xl overflow-hidden shadow-sm border border-[#1E201D]/10 grid md:grid-cols-2">
+        <!-- LEFT: Interactive Scrollable Google Map -->
+        <div class="relative w-full min-h-[300px] sm:min-h-[360px] md:min-h-[420px] bg-[#E8F0DA]">
+          <iframe
+            title="piu matcha Bogor location map"
+            src="https://maps.google.com/maps?q=Komp.%20BPPB,%20Perum.%20Selakopi%20Hijau%20B1,%20Bogor%20Barat&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full min-h-[300px] sm:min-h-[360px] md:min-h-[420px] border-0"
+            loading="lazy"
+            allowfullscreen=""
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+        <!-- RIGHT: Centered header/button, left-aligned details for easy reading -->
+        <div class="p-7 sm:p-10 md:p-12 flex flex-col items-center justify-center text-center">
+          <p class="text-xs tracking-widest uppercase text-[#496F1A] font-semibold mb-2">— FIND US —</p>
+          <h3 class="font-brand font-semibold text-3xl sm:text-4xl mb-2.5 lowercase text-[#1E201D] tracking-tight">Bogor home café</h3>
+          <span class="inline-block bg-[#EDA5BA]/55 text-[#1E201D] text-xs font-semibold px-3.5 py-1 rounded-full mb-5 uppercase tracking-wider">no dine-in</span>
+          <div class="w-full max-w-sm text-left space-y-3 mb-6">
+            <p class="text-sm sm:text-base font-medium text-[#1E201D] leading-relaxed">
+              Komp. BPPB, Perum. Selakopi Hijau B1,<br>
+              Bogor Barat
+            </p>
+            <p class="text-sm sm:text-base font-normal text-[#1E201D]/75 leading-relaxed">
+              got questions, bulk events, special hours, or feedback &amp; complaints? message piu directly!
+            </p>
+          </div>
+          <button onclick="openDirectWhatsApp()" class="inline-flex items-center justify-center bg-[#496F1A] hover:bg-[#2B4712] text-[#FAFBF6] text-base font-semibold px-8 py-3.5 rounded-full shadow-sm transition">
+            Chat via WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <div class="max-w-2xl mx-auto">
+        <p class="text-xs tracking-widest uppercase text-[#1E201D]/75 font-semibold mb-3">OPENING HOURS</p>
+        <button onclick="toggleHours()" class="w-full bg-[#FAFBF6] rounded-2xl px-5 py-4 shadow-sm border border-[#1E201D]/10 flex items-center justify-between text-base font-semibold text-[#1E201D] hover:bg-white transition">
+          <span id="today-label">Today</span>
+          <div class="flex items-center gap-3 text-sm md:text-base text-right font-medium">
+            <span id="today-hours">10:00 – 22:00 WIB</span>
+            <svg id="hours-chevron" class="w-4 h-4 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        </button>
+
+        <div id="hours-list" class="hidden mt-3 space-y-2"></div>
+        <p class="text-sm font-normal text-[#1E201D]/85 mt-3 pl-1">
+          other hours? <button onclick="openDirectWhatsApp()" class="underline font-semibold hover:text-[#2B4712]">chat via whatsapp</button>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BALANCED FOOTER (#82B330) -->
+  <footer class="bg-[#82B330] px-5 py-6 border-t border-[#1E201D]/10">
+    <div class="max-w-5xl mx-auto flex items-center justify-between relative">
+      <div class="w-20 hidden md:block"></div>
+      <div class="text-center md:absolute md:left-1/2 md:-translate-x-1/2">
+        <p class="font-brand font-semibold text-xl lowercase tracking-wide text-[#1E201D] leading-tight mb-1">piu matcha</p>
+        <p class="text-xs font-normal text-[#1E201D]/80 leading-none">home café • Bogor</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://threads.net/@piu.matcha" target="_blank" rel="noopener noreferrer" aria-label="Threads" class="text-[#1E201D] hover:text-[#2B4712] transition flex items-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"></path>
+          </svg>
+        </a>
+        <a href="https://instagram.com/piu.matcha" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-[#1E201D] hover:text-[#2B4712] transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+          </svg>
+        </a>
+        <a href="https://tiktok.com/@piu.matcha" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="text-[#1E201D] hover:text-[#2B4712] transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WEEKEND BY REQUEST MODAL -->
+  <div id="weekend-modal" onclick="if(event.target===this) closeWeekendModal()" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4 backdrop-blur-xs">
+    <div class="relative bg-[#FAFBF6] w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden text-center p-7">
+      <button onclick="closeWeekendModal()" aria-label="Close" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-[#1E201D]/5 hover:bg-[#1E201D]/10 text-[#1E201D] font-semibold flex items-center justify-center text-xl leading-none transition">&times;</button>
+      <div class="inline-flex items-center gap-1.5 bg-[#F6DFC9] text-[#2B4712] text-xs font-semibold uppercase tracking-wider px-3.5 py-1 rounded-full mb-3">
+        <span>Weekend • By Request</span>
+      </div>
+      <h3 class="font-brand font-semibold text-2xl sm:text-3xl text-[#1E201D] mb-2 lowercase">ask piu first!</h3>
+      <p id="weekend-item-msg" class="text-base font-normal text-[#1E201D]/80 leading-relaxed mb-6">
+        on Saturday &amp; Sunday, orders are <strong>by request only</strong>. please chat on WhatsApp to check if piu is open &amp; available today!
+      </p>
+      <button id="weekend-wa-btn" type="button" class="w-full bg-[#496F1A] hover:bg-[#2B4712] text-[#FAFBF6] text-base font-semibold py-3.5 rounded-full shadow-sm transition">
+        Chat via WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- MENU OVERVIEW MODAL (Click outside to close) -->
+  <div id="menu-overview-modal" onclick="if(event.target===this) closeMenuOverviewModal()" class="fixed inset-0 z-50 bg-[#1E201D]/60 hidden items-center justify-center p-4 backdrop-blur-xs">
+    <div class="relative bg-[#FAFBF6] rounded-3xl max-w-lg w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
+      <div class="p-4 flex items-center justify-between border-b border-[#1E201D]/10 bg-[#E8F0DA]">
+        <h3 class="font-brand font-semibold text-xl text-[#1E201D]">Menu Overview</h3>
+        <button onclick="closeMenuOverviewModal()" class="w-8 h-8 rounded-full bg-[#1E201D]/5 hover:bg-[#1E201D]/10 text-[#1E201D] font-semibold flex items-center justify-center text-lg leading-none transition">&times;</button>
+      </div>
+      <div class="p-4 overflow-y-auto flex items-center justify-center bg-[#FAFBF6]">
+        <img src="images/menu-overview.jpeg" alt="piu matcha menu overview" class="w-full h-auto rounded-2xl object-contain shadow-sm" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ITEM CUSTOMIZATION MODAL -->
+  <div id="item-modal" onclick="if(event.target===this) closeItemModal()" class="fixed inset-0 z-50 bg-[#1E201D]/55 hidden items-center justify-center p-4 backdrop-blur-xs">
+    <div class="relative bg-[#FAFBF6] w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <button onclick="closeItemModal()" aria-label="Close" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-[#FAFBF6]/90 hover:bg-white text-[#1E201D] font-semibold shadow-md flex items-center justify-center text-2xl leading-none transition">
+        &times;
+      </button>
+
+      <div class="overflow-y-auto flex-1">
+        <div id="modal-img-wrap" class="w-full h-60 sm:h-64 bg-[#E8F0DA] overflow-hidden">
+          <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
+        </div>
+
+        <div class="px-6 py-4 bg-[#E8F0DA] border-b border-[#1E201D]/5">
+          <h3 id="modal-title" class="font-brand font-semibold text-2xl sm:text-3xl leading-tight text-[#1E201D]"></h3>
+          <p id="modal-desc" class="text-sm sm:text-base font-normal text-[#1E201D]/80 mt-1 leading-relaxed"></p>
+        </div>
+
+        <div class="p-6 space-y-5 text-base">
+          <div id="milk-section" class="hidden">
+            <p class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#1E201D]/60 mb-2">Milk Option</p>
+            <div id="milk-options" class="space-y-2.5"></div>
+          </div>
+
+          <div id="sugar-section" class="hidden">
+            <p class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#1E201D]/60 mb-2">Sugar Level</p>
+            <div id="sugar-options" class="flex gap-2"></div>
+            <p id="sugar-note" class="text-sm font-normal text-[#2B4712] bg-[#F6DFC9] px-3.5 py-2.5 rounded-xl mt-2.5 hidden"></p>
+          </div>
+
+          <div id="coffee-note" class="hidden bg-[#F6DFC9]/80 border border-[#F6DFC9] rounded-2xl px-4 py-3 text-sm font-normal text-[#1E201D] leading-relaxed">
+            no sweetness option—we crafted the default recipe for people who usually can’t drink coffee but still want to enjoy it, that’s why it’s super creamy with zero bitterness
+          </div>
+
+          <div id="ice-info-box" class="bg-[#E8F0DA] border border-[#82B330]/45 rounded-2xl px-4 py-3 text-sm font-normal text-[#1E201D]">
+            🧊 <strong class="font-semibold">ice:</strong> comes with 2 large square ice cubes, packed separately
+          </div>
+
+          <div>
+            <p class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#1E201D]/60 mb-2">Item Note (Optional)</p>
+            <input id="item-note" type="text" placeholder="e.g. extra ice, write 'Happy Bday' on sleeve"
+              class="w-full text-sm sm:text-base font-normal bg-white border border-[#1E201D]/15 rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#82B330]" />
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#1E201D]/60">Quantity</span>
+            <div class="flex items-center gap-3.5 bg-white border border-[#1E201D]/10 rounded-full px-3.5 py-1.5">
+              <button onclick="changeQty(-1)" class="w-7 h-7 font-semibold text-lg hover:text-[#496F1A]">-</button>
+              <span id="modal-qty" class="font-semibold text-base w-5 text-center">1</span>
+              <button onclick="changeQty(1)" class="w-7 h-7 font-semibold text-lg hover:text-[#496F1A]">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-5 bg-white border-t border-[#1E201D]/10 flex items-center justify-between gap-4 shrink-0">
+        <div>
+          <p class="text-xs sm:text-sm font-normal text-[#1E201D]/60">Item Total</p>
+          <p id="modal-price" class="font-bold text-2xl text-[#496F1A]"></p>
+        </div>
+        <button id="modal-add-btn" onclick="addToCart()" class="bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] text-base font-semibold px-7 py-3.5 rounded-full transition">
+          + Add to Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART REVIEW MODAL -->
+  <div id="cart-modal" onclick="if(event.target===this) closeCartModal()" class="fixed inset-0 z-50 bg-[#1E201D]/50 hidden items-center justify-center p-4 backdrop-blur-xs">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="p-5 border-b border-[#1E201D]/10 flex justify-between items-center bg-[#E8F0DA]">
+        <h3 class="font-brand font-semibold text-2xl text-[#1E201D]">Your Order</h3>
+        <button onclick="closeCartModal()" class="text-2xl font-semibold leading-none px-2 text-[#1E201D]">&times;</button>
+      </div>
+      <div id="cart-items-list" class="p-5 overflow-y-auto space-y-3 text-sm flex-1"></div>
+      <div class="p-5 border-t border-[#1E201D]/10 bg-[#FAFBF6] space-y-3">
+        <input id="customer-note" type="text" oninput="saveCartState()" placeholder="Overall note (your name, preferred time, etc.)"
+          class="w-full text-sm font-normal bg-white border border-[#1E201D]/15 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#82B330]" />
+
+        <div>
+          <p class="text-[11px] font-semibold tracking-wider uppercase text-[#1E201D]/60 mb-1.5">Delivery Option</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="delivery-pickup" onclick="selectDelivery('Self Pick-up')"
+              class="text-left px-3 py-2 rounded-xl border border-[#1E201D]/15 bg-white hover:border-[#82B330] font-semibold transition">
+              <div class="text-xs font-semibold text-[#1E201D]">Self Pick-up</div>
+              <div class="text-[11px] font-normal text-[#1E201D]/65 leading-tight">pick up by yourself</div>
+            </button>
+            <button type="button" id="delivery-courier" onclick="selectDelivery('GoSend / GrabExpress (Self-order)')"
+              class="text-left px-3 py-2 rounded-xl border border-[#1E201D]/15 bg-white hover:border-[#82B330] font-semibold transition">
+              <div class="text-xs font-semibold text-[#1E201D]">GoSend / GrabExpress</div>
+              <div class="text-[11px] font-normal text-[#1E201D]/65 leading-tight">you order the courier</div>
+            </button>
+          </div>
+          <p id="delivery-error" class="text-[11px] text-red-600 font-semibold mt-1 hidden">Please choose a delivery option first</p>
+        </div>
+
+        <div class="flex justify-between items-center text-lg text-[#1E201D]">
+          <span class="font-semibold">Total</span>
+          <span id="cart-modal-total" class="font-bold text-[#496F1A]">Rp 0</span>
+        </div>
+        <button onclick="sendWhatsApp()" class="w-full bg-[#496F1A] hover:bg-[#2B4712] text-[#FAFBF6] font-semibold py-3.5 rounded-full transition text-base">
+          Order via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING BOTTOM CART BAR -->
+  <div id="floating-bar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 hidden w-max max-w-[calc(100vw-24px)]">
+    <div onclick="openCartModal()" class="cursor-pointer bg-[#1E201D] border-2 border-[#FAFBF6]/85 text-[#FAFBF6] rounded-full px-3 py-2 shadow-2xl flex items-center gap-3 sm:gap-4 min-w-[285px] sm:min-w-[310px] justify-between">
+      <div class="flex items-center gap-3 pl-1 text-left">
+        <span id="bar-count" class="bg-[#EDA5BA] text-[#1E201D] text-xs font-semibold w-6 h-6 rounded-full flex items-center justify-center shrink-0">0</span>
+        <div>
+          <p class="text-xs font-semibold">My Order</p>
+          <p id="bar-total" class="text-xs font-bold text-[#FAFBF6]/90">Rp 0</p>
+        </div>
+      </div>
+      <button type="button" class="bg-[#82B330] hover:bg-[#496F1A] text-[#1E201D] hover:text-[#FAFBF6] text-xs font-semibold px-4 py-2.5 rounded-full whitespace-nowrap transition">
+        View My Order &uarr;
+      </button>
+    </div>
+  </div>
 
   <script>
-    (function () {
-      const IMAGE_DURATION = 2500; // 2.5 seconds for images
-      const SWIPE_THRESHOLD = 50;  // Minimum px drag to trigger slide change
+    const BRAND_NAME = "piu matcha";
+    const WA_NUMBER = "6285121003320";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby32HSmFAVGZjhE2qiplP-uiB8ZKvWSV7EGiIY-JYAQbO8EcML-9Hu34PXWLCe1mdga/exec";
+    const GOOGLE_REVIEW_URL = "https://www.google.com/maps/search/?api=1&query=piu+matcha+Komp.+BPPB+Perum.+Selakopi+Hijau+B1+Bogor+Barat";
 
-      const viewport = document.getElementById('sliderViewport');
-      const track = document.getElementById('sliderTrack');
-      const dotsContainer = document.getElementById('sliderDots');
-      const slides = Array.from(track.querySelectorAll('.slide'));
-      const totalSlides = slides.length;
+    let MANUAL_STORE_STATUS = "auto";
+    let statusLoaded = false;
+    let CATEGORIES = ["All", "Matcha", "Non-Matcha", "Snacks"];
 
-      let currentIndex = 0;
-      let imageTimer = null;
-      let isDragging = false;
-      let startX = 0;
-      let currentDeltaX = 0;
+    let HERO_SLIDES = [
+      { type: "video", src: "images/tobeli-new.mp4", poster: "images/tobeli-thumb.jpg", alt: "piu matcha video" },
+      { type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha illustration" },
+      { type: "image", src: "images/mk.jpeg", alt: "Marukyu Koyamaen Matcha" }
+    ];
 
-      // 1. Create Pagination Dots
-      const dots = slides.map((_, idx) => {
-        const dot = document.createElement('button');
-        dot.className = 'dot' + (idx === 0 ? ' active' : '');
-        dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
-        dot.addEventListener('click', (e) => {
-          e.stopPropagation();
-          goToSlide(idx);
-        });
-        dotsContainer.appendChild(dot);
-        return dot;
+    let MENU_ITEMS = [
+      {
+        id: 1, name: "Piu Signature Matcha Latte", category: "Matcha", badge: "MOST LIKED",
+        badgeColor: "bg-[#EDA5BA] text-[#1E201D]", desc: "creamy, umami-rich ceremonial matcha whisked over cold milk",
+        basePrice: 50000, hasMilk: true, sugarType: "matcha", isCoffee: false, isSnack: false, soldOut: false, image: "images/piu-signature.jpg"
+      },
+      {
+        id: 2, name: "Sea Salt Matcha Latte", category: "Matcha", badge: "", badgeColor: "",
+        desc: "our signature matcha latte, topped with velvety sea salt cream foam",
+        basePrice: 57000, hasMilk: true, sugarType: "matcha", isCoffee: false, isSnack: false, soldOut: false, image: "images/sea-salt-matcha.jpg"
+      },
+      {
+        id: 3, name: "Milky Way Iced Coffee", category: "Non-Matcha", badge: "NEW",
+        badgeColor: "bg-[#F6DFC9] text-[#1E201D] border border-[#496F1A]/25", desc: "extra creamy, dreamy milk coffee—soft, sweet, and zero bitterness",
+        basePrice: 30000, hasMilk: false, sugarType: "none", isCoffee: true, isSnack: false, soldOut: false, image: "images/milky-way.jpg"
+      },
+      {
+        id: 4, name: "Iced Chocolate", category: "Non-Matcha", badge: "", badgeColor: "",
+        desc: "rich, comforting iced chocolate crafted smooth and cold",
+        basePrice: 35000, hasMilk: false, sugarType: "chocolate", isCoffee: false, isSnack: false, soldOut: false, image: "images/iced-chocolate.jpg"
+      },
+      {
+        id: 5, name: "Sea Salt Ice Chocolate", category: "Non-Matcha", badge: "", badgeColor: "",
+        desc: "our iced chocolate, topped with velvety sea salt cream foam",
+        basePrice: 42000, hasMilk: false, sugarType: "chocolate", isCoffee: false, isSnack: false, soldOut: false, image: "images/sea-salt-chocolate.jpg"
+      }
+    ];
+
+    let MILKS = [
+      { name: "Fresh Milk", note: "classic creamy & naturally smooth", soldOut: false },
+      { name: "Oat Milk", note: "warm nutty flavor & dairy-free", soldOut: false }
+    ];
+
+    const SUGARS = ["No Sugar", "Less Sugar", "Normal"];
+    const NO_SUGAR_NOTES = {
+      matcha: "for true matcha purists who love pure, bold, unsweetened umami",
+      chocolate: "for dark chocolate lovers who enjoy a deep, bittersweet cocoa kick"
+    };
+
+    const OPENING_SCHEDULE = [
+      { day: "Monday", hours: "10:00 – 22:00 WIB" },
+      { day: "Tuesday", hours: "10:00 – 22:00 WIB" },
+      { day: "Wednesday", hours: "10:00 – 22:00 WIB" },
+      { day: "Thursday", hours: "10:00 – 22:00 WIB" },
+      { day: "Friday", hours: "10:00 – 22:00 WIB" },
+      { day: "Saturday", hours: "by request (please message via whatsapp first)" },
+      { day: "Sunday", hours: "by request (please message via whatsapp first)" }
+    ];
+
+    let RE_PIU_ITEMS = [
+      { id: 1, username: "@liaulia___", avatar: "images/ava-1.jpeg", photo: "images/repiu-1.jpeg", review: "lahhhh ketemu matcha seenak seumami iniiii terharu banget, semuanya pas, creamy, manisnya, umami, gurih, duh mantep balance banget 100/100 akan pesen lagiii!" },
+      { id: 2, username: "@fdaviyaa__", avatar: "images/ava-2.jpeg", photo: "images/repiu-2.jpeg", review: "after tastenya enak, ga yg bikin haus, dan ga nempel banget gtu" },
+      { id: 3, username: "@gheaerest", avatar: "images/ava-3.jpeg", photo: "images/repiu-3.jpeg", review: "lagi acara keluarga besar di Bogor dan iseng order aja, ganyangka enak banget?mau beli lagi kalo pas ke rumah sepupu yuhuu" },
+      { id: 4, username: "@cindycyrano", avatar: "images/ava-4.jpeg", photo: "images/repiu-4.jpeg", review: "rasa creamynya kita approve & suka krn berasa blend in creamy tp gak enek samsek 😋✨ sleeve km jg bagus bgt bs dibikin jd bookmark hahahah sm aku mau di jadiin bookmark 😆🙏🏻" },
+      { id: 5, username: "Fauzan H.", avatar: "images/ava-5.jpeg", photo: "images/repiu-5.jpeg", review: "Creamynya 9/10 manisnya pas" },
+      { id: 6, username: "@dolce_catto", avatar: "images/ava-6.jpeg", photo: "images/repiu-6.jpeg", review: "Matchanya super creamy (kentel konsistensinya) jd pas dicampur es rasanya gak langsung hilang. I'd like to try yang tidak pakai pemanis. ☺️" },
+      { id: 7, username: "@muthiamuthia02", avatar: "images/ava-7.jpeg", photo: "images/repiu-7.jpeg", review: "setelah beberapa kali lewat timeline akhirnya baru kesempatan untuk beli @piu.matcha, creamy banget matchanya passsssss banget" },
+      { id: 8, username: "@ayukemalaptr", avatar: "images/ava-8.jpeg", photo: "images/repiu-8.jpeg", review: "jujur aku gaboong, ini matcha yg aku cari2 selama ini di bogor🫶🏻🫶🏻 rasanya mirip2 matcha arabica di kyoto kak enak bangettt ini creamy parah HUHUU" },
+      { id: 9, username: "@_nadyaakiki_", avatar: "images/ava-9.jpeg", photo: "images/repiu-9.jpeg", review: "Overall aku suka bgttt" }
+    ];
+
+    const escHtml = (s) => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    const getWibNow = () => {
+      const now = new Date();
+      return new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (3600000 * 7));
+    };
+    const heroKey = (arr) => JSON.stringify((arr || []).map(s => [s.type || "image", s.src || "", s.poster || ""]));
+
+    const grEl = document.getElementById("google-review-link");
+    if (grEl && GOOGLE_REVIEW_URL) grEl.href = GOOGLE_REVIEW_URL;
+
+    function fallbackLogo(img, sizeCls) {
+      img.outerHTML = `<span class="font-brand font-semibold ${sizeCls} tracking-wide lowercase text-[#1E201D]">piu matcha</span>`;
+    }
+
+    function normalizeBadgeColor(cls) {
+      if (!cls) return "";
+      if (cls.includes("#FD5200") || cls.includes("#D64500")) return "bg-[#EDA5BA] text-[#1E201D]";
+      if (cls.includes("#CBFDF8")) return "bg-[#F6DFC9] text-[#1E201D] border border-[#496F1A]/25";
+      return cls;
+    }
+
+    function getSessionId() {
+      let sid = sessionStorage.getItem("piu_sid");
+      if (!sid) {
+        sid = "s_" + Math.random().toString(36).slice(2, 8) + Date.now().toString(36);
+        sessionStorage.setItem("piu_sid", sid);
+      }
+      return sid;
+    }
+
+    function sendBackendPost(payload) {
+      fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+
+    function trackEvent(eventType, itemName = "") {
+      sendBackendPost({
+        action: "track",
+        session_id: getSessionId(),
+        event_type: eventType,
+        item_name: itemName
       });
+    }
 
-      // 2. Setup video listeners
-      slides.forEach((slide, idx) => {
-        const video = slide.querySelector('video');
-        const playBtn = slide.querySelector('.video-play-btn');
-        const errorMsg = slide.querySelector('.video-error-msg');
-        if (!video) return;
+    let lastBackendSnap = "";
+    async function loadLiveBackend() {
+      try {
+        const res = await fetch(APPS_SCRIPT_URL + "?t=" + Date.now(), { cache: "no-store" });
+        const data = await res.json();
+        if (!data.ok) return;
 
-        video.dataset.isPlaying = 'false';
-
-        video.addEventListener('playing', () => {
-          video.dataset.isPlaying = 'true';
-          if (playBtn) playBtn.classList.remove('visible');
-          if (errorMsg) errorMsg.classList.remove('visible');
+        const snap = JSON.stringify({
+          s: data.status, c: data.categories, h: data.hero_slides, m: data.menu, mk: data.milks, r: data.re_piu
         });
+        if (snap === lastBackendSnap) return;
+        lastBackendSnap = snap;
 
-        video.addEventListener('pause', () => {
-          video.dataset.isPlaying = 'false';
-        });
-
-        video.addEventListener('ended', () => {
-          video.dataset.isPlaying = 'false';
-          if (currentIndex === idx) {
-            nextSlide();
-          }
-        });
-
-        video.addEventListener('error', () => {
-          video.dataset.isPlaying = 'false';
-          if (playBtn) playBtn.classList.remove('visible');
-          if (errorMsg) {
-            errorMsg.innerHTML = 'Cannot play video.<br>Check file path or convert <b>tobeli-new.mp4</b> to H.264 MP4.';
-            errorMsg.classList.add('visible');
-          }
-          if (currentIndex === idx) {
-            imageTimer = setTimeout(nextSlide, IMAGE_DURATION);
-          }
-        });
-      });
-
-      // 3. Pause/reset inactive videos and clear timer
-      function stopOtherMedia(activeIdx) {
-        if (imageTimer) {
-          clearTimeout(imageTimer);
-          imageTimer = null;
+        if (data.status) {
+          MANUAL_STORE_STATUS = data.status;
+          localStorage.setItem("piu_status_cache", data.status);
+          statusLoaded = true;
+          updateStoreStatus();
         }
-        slides.forEach((slide, idx) => {
-          if (idx === activeIdx) return;
-          const video = slide.querySelector('video');
-          const playBtn = slide.querySelector('.video-play-btn');
-          if (playBtn) playBtn.classList.remove('visible');
-          if (video) {
-            video.dataset.isPlaying = 'false';
-            video.pause();
-            if (video.currentTime > 0) {
-              video.currentTime = 0;
+        if (Array.isArray(data.categories) && data.categories.length) {
+          CATEGORIES = ["All", ...data.categories];
+          localStorage.setItem("piu_cats_cache", JSON.stringify(CATEGORIES));
+          renderCategories();
+        }
+        if (Array.isArray(data.hero_slides) && data.hero_slides.length) {
+          const changed = heroKey(data.hero_slides) !== heroKey(HERO_SLIDES);
+          HERO_SLIDES = data.hero_slides;
+          localStorage.setItem("piu_hero_cache", JSON.stringify(HERO_SLIDES));
+          if (changed) {
+            renderHeroSlider();
+          }
+        }
+        if (Array.isArray(data.menu) && data.menu.length) {
+          MENU_ITEMS = data.menu;
+          localStorage.setItem("piu_menu_cache", JSON.stringify(data.menu));
+        }
+        if (Array.isArray(data.milks) && data.milks.length) {
+          MILKS = data.milks;
+        }
+        if (Array.isArray(data.re_piu) && data.re_piu.length) {
+          const repiuChanged = JSON.stringify(data.re_piu) !== JSON.stringify(RE_PIU_ITEMS);
+          RE_PIU_ITEMS = data.re_piu;
+          localStorage.setItem("piu_repiu_cache", JSON.stringify(RE_PIU_ITEMS));
+          if (repiuChanged) {
+            renderRePiu();
+            repiuOffset = 0;
+            requestAnimationFrame(() => measureRePiuBounds());
+          }
+        }
+        renderMenu();
+      } catch (_) {
+        if (!statusLoaded) { statusLoaded = true; updateStoreStatus(); }
+      }
+    }
+
+    try {
+      const cachedStatus = localStorage.getItem("piu_status_cache");
+      if (cachedStatus) { MANUAL_STORE_STATUS = cachedStatus; statusLoaded = true; }
+      const cachedMenu = localStorage.getItem("piu_menu_cache");
+      if (cachedMenu) MENU_ITEMS = JSON.parse(cachedMenu);
+      const cachedCats = localStorage.getItem("piu_cats_cache");
+      if (cachedCats) CATEGORIES = JSON.parse(cachedCats);
+      const cachedHero = localStorage.getItem("piu_hero_cache");
+      if (cachedHero) {
+        const parsedHero = JSON.parse(cachedHero);
+        if (Array.isArray(parsedHero) && parsedHero.length) HERO_SLIDES = parsedHero;
+      }
+      const cachedRePiu = localStorage.getItem("piu_repiu_cache");
+      if (cachedRePiu) RE_PIU_ITEMS = JSON.parse(cachedRePiu);
+    } catch (_) {}
+
+    let activeCategory = "All";
+    let searchQuery = "";
+    let cart = [];
+    let currentItem = null;
+    let selectedMilk = 0;
+    let selectedSugar = "Normal";
+    let itemQty = 1;
+    let editingCartIndex = null;
+    let selectedDelivery = "";
+
+    const formatRp = (num) => "Rp " + num.toLocaleString("id-ID");
+
+    function saveCartState() {
+      try {
+        localStorage.setItem("piu_cart", JSON.stringify(cart));
+        localStorage.setItem("piu_delivery", selectedDelivery);
+        localStorage.setItem("piu_cust_note", document.getElementById("customer-note").value || "");
+      } catch (_) {}
+    }
+
+    function loadCartState() {
+      try {
+        const savedCart = localStorage.getItem("piu_cart");
+        if (savedCart) {
+          const parsed = JSON.parse(savedCart);
+          if (Array.isArray(parsed)) cart = parsed;
+        }
+        const savedDel = localStorage.getItem("piu_delivery");
+        if (savedDel) selectDelivery(savedDel, true);
+        const savedNote = localStorage.getItem("piu_cust_note");
+        if (savedNote) document.getElementById("customer-note").value = savedNote;
+      } catch (_) {}
+      updateCartUI();
+    }
+
+    function isWeekendByRequest() {
+      if (!statusLoaded || MANUAL_STORE_STATUS !== "auto") return false;
+      const day = getWibNow().getDay();
+      return day === 0 || day === 6;
+    }
+
+    function openWeekendModal(itemName = "") {
+      const msg = document.getElementById("weekend-item-msg");
+      const btn = document.getElementById("weekend-wa-btn");
+      if (itemName) {
+        msg.innerHTML = `interested in <strong class="font-medium">${itemName}</strong>? on Saturday &amp; Sunday, orders are <strong class="font-semibold">by request only</strong>. please chat on WhatsApp to check if piu is available today!`;
+      } else {
+        msg.innerHTML = `on Saturday &amp; Sunday, orders are <strong class="font-semibold">by request only</strong>. please chat on WhatsApp to check if piu is open &amp; available today!`;
+      }
+      const waText = itemName
+        ? `hi ${BRAND_NAME}! it's the weekend—is ${itemName} available to order today?`
+        : `hi ${BRAND_NAME}! it's the weekend—are you available for an order today?`;
+      btn.onclick = () => window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`, "_blank");
+
+      const modal = document.getElementById("weekend-modal");
+      modal.classList.remove("hidden"); modal.classList.add("flex");
+    }
+
+    function closeWeekendModal() {
+      const modal = document.getElementById("weekend-modal");
+      modal.classList.add("hidden"); modal.classList.remove("flex");
+    }
+
+    function toggleMobileNav() {
+      document.getElementById("mobile-nav").classList.toggle("hidden");
+    }
+
+    // STATUS PILL -> OPENING HOURS POPOVER
+    function toggleStatusHours(e) {
+      if (e) e.stopPropagation();
+      const pop = document.getElementById("status-hours-popover");
+      const btn = document.getElementById("store-status-pill");
+      const chev = document.getElementById("status-chevron");
+      const willOpen = pop.classList.contains("hidden");
+      if (willOpen) {
+        renderOpeningHours();
+        pop.classList.remove("hidden");
+        btn.setAttribute("aria-expanded", "true");
+        chev.classList.add("rotate-180");
+      } else {
+        closeStatusHours();
+      }
+    }
+
+    function closeStatusHours() {
+      const pop = document.getElementById("status-hours-popover");
+      const btn = document.getElementById("store-status-pill");
+      const chev = document.getElementById("status-chevron");
+      if (!pop) return;
+      pop.classList.add("hidden");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+      if (chev) chev.classList.remove("rotate-180");
+    }
+
+    document.addEventListener("click", (e) => {
+      const pop = document.getElementById("status-hours-popover");
+      const wrap = document.getElementById("status-hours-wrap");
+      if (pop && !pop.classList.contains("hidden") && !pop.contains(e.target) && (!wrap || !wrap.contains(e.target))) {
+        closeStatusHours();
+      }
+    });
+
+    // RE-PIU GPU TRANSLATE3D GLIDE + SMOOTH TOUCH/MOUSE/TRACKPAD DRAG
+    let repiuSetWidth = 0;
+    let repiuOffset = 0;
+    let repiuVelocity = 0;
+    let repiuHovering = false;
+    let repiuDragging = false;
+    let repiuTouching = false;
+    let repiuLastFrame = 0;
+    let repiuInited = false;
+
+    function createRePiuCardHTML(item) {
+      const uname = escHtml(item.username || "piu-pel");
+      const initial = escHtml((item.username || "P").replace(/^@/, "").charAt(0).toUpperCase() || "P");
+      const hasAvatar = Boolean(item.avatar && String(item.avatar).trim());
+      const hasPhoto = Boolean(item.photo && String(item.photo).trim());
+
+      return `
+        <div class="repiu-card w-[66vw] sm:w-[230px] md:w-[225px] shrink-0 bg-white rounded-3xl overflow-hidden border border-[#1E201D]/10 shadow-xs hover:shadow-md transition flex flex-col">
+          <div class="aspect-[4/5] w-full bg-[#E8F0DA]/70 overflow-hidden flex items-center justify-center">
+            ${hasPhoto ? `<img src="${escHtml(item.photo)}" alt="${uname}" draggable="false" class="w-full h-full object-cover pointer-events-none" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />` : ""}
+            <span class="${hasPhoto ? "hidden" : ""} text-4xl">🍵</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col">
+            <div class="flex items-center gap-2 mb-2">
+              ${hasAvatar ? `<img src="${escHtml(item.avatar)}" alt="${uname}" draggable="false" class="w-7 h-7 rounded-full object-cover bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0 pointer-events-none" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />` : ""}
+              <span class="${hasAvatar ? "hidden" : ""} w-7 h-7 rounded-full bg-[#E8F0DA] border border-[#1E201D]/10 shrink-0 flex items-center justify-center text-xs font-semibold text-[#2B4712]">${initial}</span>
+              <span class="font-medium text-sm text-[#1E201D] truncate">${uname}</span>
+            </div>
+            <p class="text-sm sm:text-base font-normal text-[#1E201D]/80 leading-relaxed italic">"${escHtml(item.review)}"</p>
+          </div>
+        </div>`;
+    }
+
+    function renderRePiu() {
+      const track = document.getElementById("re-piu-track");
+      if (!track) return;
+      const single = RE_PIU_ITEMS.map(createRePiuCardHTML).join("");
+      track.innerHTML = `
+        <div class="repiu-group flex items-stretch gap-4 pr-4 shrink-0">${single}</div>
+        <div class="repiu-group flex items-stretch gap-4 pr-4 shrink-0" aria-hidden="true">${single}</div>
+      `;
+    }
+
+    function measureRePiuBounds() {
+      const track = document.getElementById("re-piu-track");
+      if (!track) return;
+      const group = track.querySelector(".repiu-group");
+      if (group) repiuSetWidth = group.offsetWidth;
+    }
+
+    function applyRePiuTransform() {
+      const track = document.getElementById("re-piu-track");
+      if (!track) return;
+      if (repiuSetWidth > 0) {
+        repiuOffset = ((repiuOffset % repiuSetWidth) + repiuSetWidth) % repiuSetWidth;
+      }
+      track.style.transform = `translate3d(${-repiuOffset}px, 0, 0)`;
+    }
+
+    function initRePiuSlider() {
+      const slider = document.getElementById("re-piu-slider");
+      const track = document.getElementById("re-piu-track");
+      if (!slider || !track) return;
+      measureRePiuBounds();
+      applyRePiuTransform();
+
+      if (repiuInited) return;
+      repiuInited = true;
+
+      const step = (now) => {
+        if (!repiuLastFrame) repiuLastFrame = now;
+        const dt = Math.min(0.05, (now - repiuLastFrame) / 1000);
+        repiuLastFrame = now;
+
+        if (!repiuDragging && !repiuTouching && repiuSetWidth > 0 && !document.hidden) {
+          if (Math.abs(repiuVelocity) > 2) {
+            repiuOffset += repiuVelocity * dt;
+            repiuVelocity *= Math.pow(0.92, dt * 60);
+            applyRePiuTransform();
+          } else {
+            repiuVelocity = 0;
+            if (!repiuHovering) {
+              repiuOffset += 52 * dt;
+              applyRePiuTransform();
             }
           }
-        });
+        }
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+
+      slider.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse") repiuHovering = true;
+      });
+      slider.addEventListener("pointerleave", (e) => {
+        if (e.pointerType === "mouse") {
+          repiuHovering = false;
+          repiuLastFrame = performance.now();
+        }
+      });
+
+      let mDown = false, mStartX = 0, mStartOff = 0, mLastX = 0, mLastT = 0;
+      slider.addEventListener("mousedown", (e) => {
+        if (e.button !== 0) return;
+        mDown = true;
+        repiuDragging = true;
+        repiuVelocity = 0;
+        mStartX = e.clientX;
+        mStartOff = repiuOffset;
+        mLastX = e.clientX;
+        mLastT = performance.now();
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!mDown) return;
+        e.preventDefault();
+        const now = performance.now();
+        const dt = Math.max(8, now - mLastT);
+        repiuVelocity = ((mLastX - e.clientX) / dt) * 1000;
+        mLastX = e.clientX;
+        mLastT = now;
+        repiuOffset = mStartOff - (e.clientX - mStartX);
+        applyRePiuTransform();
+      });
+      window.addEventListener("mouseup", () => {
+        if (!mDown) return;
+        mDown = false;
+        repiuDragging = false;
+        repiuVelocity = Math.max(-1200, Math.min(1200, repiuVelocity));
+        if (performance.now() - mLastT > 80) repiuVelocity = 0;
+        repiuLastFrame = performance.now();
+      });
+
+      let tStartX = 0, tStartY = 0, tStartOff = 0, tLocked = null, tLastX = 0, tLastT = 0;
+      slider.addEventListener("touchstart", (e) => {
+        const t = e.touches[0];
+        repiuTouching = true;
+        repiuHovering = false;
+        repiuVelocity = 0;
+        tStartX = t.clientX;
+        tStartY = t.clientY;
+        tStartOff = repiuOffset;
+        tLocked = null;
+        tLastX = t.clientX;
+        tLastT = performance.now();
+      }, { passive: true });
+
+      slider.addEventListener("touchmove", (e) => {
+        if (!repiuTouching) return;
+        const t = e.touches[0];
+        const dx = t.clientX - tStartX;
+        const dy = t.clientY - tStartY;
+
+        if (!tLocked && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+          tLocked = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+        }
+        if (tLocked === "y") return;
+        if (tLocked === "x" && e.cancelable) e.preventDefault();
+
+        const now = performance.now();
+        const dt = Math.max(8, now - tLastT);
+        repiuVelocity = ((tLastX - t.clientX) / dt) * 1000;
+        tLastX = t.clientX;
+        tLastT = now;
+        repiuOffset = tStartOff - dx;
+        applyRePiuTransform();
+      }, { passive: false });
+
+      const endTouch = () => {
+        if (!repiuTouching) return;
+        repiuTouching = false;
+        repiuHovering = false;
+        if (tLocked !== "x" || performance.now() - tLastT > 90) {
+          repiuVelocity = 0;
+        } else {
+          repiuVelocity = Math.max(-1400, Math.min(1400, repiuVelocity));
+        }
+        repiuLastFrame = performance.now();
+      };
+      slider.addEventListener("touchend", endTouch, { passive: true });
+      slider.addEventListener("touchcancel", endTouch, { passive: true });
+
+      slider.addEventListener("wheel", (e) => {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && e.deltaX !== 0) {
+          e.preventDefault();
+          repiuOffset += e.deltaX;
+          applyRePiuTransform();
+        }
+      }, { passive: false });
+
+      window.addEventListener("resize", () => {
+        const oldW = repiuSetWidth;
+        measureRePiuBounds();
+        if (oldW > 0 && repiuSetWidth > 0) {
+          repiuOffset = (repiuOffset / oldW) * repiuSetWidth;
+        }
+        applyRePiuTransform();
+      });
+    }
+
+    // HYBRID HERO SLIDER (ORIGINAL DIMENSIONS + 1:1 DRAG/SWIPE/TRACKPAD + AUTOMATIC MOBILE VIDEO PLAY)
+    let currentHeroIdx = 0;
+    let heroAutoTimer = null;
+    let heroSnapTimer = null;
+    let heroPaused = false;
+    let heroMouseHovering = false;
+    let heroEventsBound = false;
+
+    function setHeroPlayBtnVisible(btn, visible) {
+      if (!btn) return;
+      if (visible) {
+        btn.classList.remove("hidden");
+        btn.classList.add("flex");
+      } else {
+        btn.classList.add("hidden");
+        btn.classList.remove("flex");
+      }
+    }
+
+    function buildHeroSlideNode(slide, singleSlide, idx, isClone = false) {
+      const wrap = document.createElement("div");
+      wrap.className = "min-w-full w-full shrink-0 flex items-center justify-center p-2";
+
+      if (slide.type === "video") {
+        const mediaBox = document.createElement("div");
+        mediaBox.className = "relative inline-flex items-center justify-center max-w-full max-h-[55vh] md:max-h-[68vh]";
+
+        const v = document.createElement("video");
+        // Set muted & inline BEFORE src so mobile browsers allow autoplay immediately
+        v.muted = true;
+        v.defaultMuted = true;
+        v.volume = 0;
+        v.playsInline = true;
+        v.autoplay = !isClone && idx === 0;
+        v.loop = Boolean(singleSlide);
+        v.preload = "auto";
+        v.setAttribute("muted", "");
+        v.setAttribute("playsinline", "");
+        v.setAttribute("webkit-playsinline", "");
+        v.setAttribute("x5-playsinline", "");
+        v.setAttribute("x5-video-player-type", "h5");
+        if (!isClone && idx === 0) v.setAttribute("autoplay", "");
+        if (slide.poster) v.poster = String(slide.poster);
+        v.dataset.isPlaying = "false";
+        v.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain shadow-md pointer-events-none";
+        v.style.transform = "translateZ(0)";
+        v.style.webkitTransform = "translateZ(0)";
+        v.src = String(slide.src || "");
+
+        const playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.setAttribute("aria-label", "Play video");
+        playBtn.className = "hero-play-btn hidden absolute inset-0 m-auto w-16 h-16 rounded-full bg-[#1E201D]/60 border-2 border-white/85 text-white text-2xl pl-1 items-center justify-center shadow-xl backdrop-blur-xs cursor-pointer z-10";
+        playBtn.textContent = "▶";
+
+        mediaBox.appendChild(v);
+        mediaBox.appendChild(playBtn);
+        wrap.appendChild(mediaBox);
+        return wrap;
       }
 
-      // 4. Play active slide media
-      function attemptPlayVideo(video, playBtn, errorMsg, fromUserGesture) {
-        video.muted = true;
-        video.playsInline = true;
+      const img = document.createElement("img");
+      img.src = String(slide.src || "");
+      img.alt = String(slide.alt || "piu matcha");
+      img.draggable = false;
+      img.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md pointer-events-none";
+      wrap.appendChild(img);
+      return wrap;
+    }
 
-        const playPromise = video.play();
-        if (playPromise !== undefined) {
-          playPromise
-            .then(() => {
-              video.dataset.isPlaying = 'true';
-              if (playBtn) playBtn.classList.remove('visible');
-            })
-            .catch((err) => {
-              video.dataset.isPlaying = 'false';
-              if (fromUserGesture && err && err.name === 'NotSupportedError') {
-                if (playBtn) playBtn.classList.remove('visible');
-                if (errorMsg) {
-                  errorMsg.innerHTML = 'Video codec not supported on this phone.<br>Convert <b>tobeli-new.mp4</b> to H.264 MP4.';
-                  errorMsg.classList.add('visible');
+    function tryWebpFallback(v, src) {
+      if (!v || v._webpTried) return;
+      v._webpTried = true;
+      const rawSrc = String(src || v.getAttribute("src") || "");
+      if (!/\.(mp4|mov|webm)(\?.*)?$/i.test(rawSrc)) return;
+      const webpSrc = rawSrc.replace(/\.(mp4|mov|webm)(\?.*)?$/i, ".webp$2");
+
+      const probe = new Image();
+      probe.onload = () => {
+        if (!v.parentNode || v.dataset.isPlaying === "true") return;
+        const img = document.createElement("img");
+        img.src = webpSrc;
+        img.alt = "piu matcha";
+        img.draggable = false;
+        img.className = "w-auto h-auto max-w-full max-h-[55vh] md:max-h-[68vh] rounded-[32px] object-contain drop-shadow-md pointer-events-none";
+        const box = v.closest("div.relative");
+        if (box) box.replaceWith(img);
+        else v.replaceWith(img);
+        if (v._isActiveHero && !heroPaused) {
+          clearTimeout(heroAutoTimer);
+          heroAutoTimer = setTimeout(advanceHeroSlide, 4500);
+        }
+      };
+      probe.src = webpSrc;
+    }
+
+    function renderHeroSlider() {
+      const slider = document.getElementById("hero-slider");
+      const track = document.getElementById("hero-track");
+      const dots = document.getElementById("hero-dots");
+      if (!slider || !track) return;
+
+      clearTimeout(heroAutoTimer);
+      clearTimeout(heroSnapTimer);
+      const slides = HERO_SLIDES.length ? HERO_SLIDES : [{ type: "image", src: "images/hero-illustration.jpeg", alt: "piu matcha" }];
+      const n = slides.length;
+
+      const trackSlides = n > 1 ? [...slides, slides[0]] : slides;
+      track.style.transition = "none";
+      track.style.transform = "translateX(0%)";
+      track.innerHTML = "";
+      trackSlides.forEach((s, idx) => {
+        track.appendChild(buildHeroSlideNode(s, n === 1, idx, n > 1 && idx === n));
+      });
+      currentHeroIdx = 0;
+
+      if (n <= 1) {
+        dots.innerHTML = "";
+        applyHeroMediaState(0);
+        return;
+      }
+
+      dots.innerHTML = slides.map((_, i) => `
+        <button onclick="event.stopPropagation(); goToHeroSlide(${i})" id="hero-dot-${i}" aria-label="Slide ${i + 1}"
+          class="w-2.5 h-2.5 rounded-full ${i === 0 ? "bg-[#2B4712]" : "bg-[#1E201D]/20 hover:bg-[#1E201D]/40"} transition"></button>
+      `).join("");
+
+      applyHeroMediaState(0);
+
+      if (!heroEventsBound) {
+        heroEventsBound = true;
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+        let dragDeltaX = 0;
+        let dragLockedAxis = null;
+        let baseTrackPos = 0;
+
+        let isWheeling = false;
+        let wheelDeltaX = 0;
+        let wheelBasePos = 0;
+        let wheelEndTimer = null;
+        let wheelCooldownUntil = 0;
+
+        const finishHeroSwipe = (deltaX, activeBase) => {
+          const nSlides = HERO_SLIDES.length;
+          const threshold = Math.max(28, Math.min(50, (slider.clientWidth || 320) * 0.1));
+
+          if (deltaX < -threshold) {
+            if (currentHeroIdx === nSlides - 1) {
+              track.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
+              track.style.transform = `translateX(-${nSlides * 100}%)`;
+              updateHeroDots(0);
+              currentHeroIdx = 0;
+              heroSnapTimer = setTimeout(() => {
+                track.style.transition = "none";
+                track.style.transform = "translateX(0%)";
+                applyHeroMediaState(0);
+              }, 400);
+            } else {
+              goToHeroSlide(currentHeroIdx + 1);
+            }
+          } else if (deltaX > threshold) {
+            if (currentHeroIdx === 0) {
+              track.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
+              track.style.transform = `translateX(-${(nSlides - 1) * 100}%)`;
+              currentHeroIdx = nSlides - 1;
+              updateHeroDots(currentHeroIdx);
+              applyHeroMediaState(currentHeroIdx);
+            } else {
+              goToHeroSlide(currentHeroIdx - 1);
+            }
+          } else {
+            track.style.transition = "transform 280ms ease-out";
+            track.style.transform = `translateX(-${activeBase * 100}%)`;
+            if (activeBase === nSlides) {
+              heroSnapTimer = setTimeout(() => {
+                track.style.transition = "none";
+                track.style.transform = "translateX(0%)";
+              }, 290);
+            }
+          }
+
+          heroPaused = heroMouseHovering;
+          if (!heroPaused) scheduleHeroSlide();
+        };
+
+        const beginDrag = (x, y) => {
+          const nSlides = HERO_SLIDES.length;
+          if (nSlides <= 1) return;
+          clearTimeout(heroAutoTimer);
+          clearTimeout(heroSnapTimer);
+          clearTimeout(wheelEndTimer);
+          isWheeling = false;
+          heroPaused = true;
+          isDragging = true;
+          dragStartX = x;
+          dragStartY = y;
+          dragDeltaX = 0;
+          dragLockedAxis = null;
+          baseTrackPos = currentHeroIdx;
+          track.style.transition = "none";
+          track.style.transform = `translateX(-${baseTrackPos * 100}%)`;
+        };
+
+        const moveDrag = (x, y, evt) => {
+          if (!isDragging) return;
+          const nSlides = HERO_SLIDES.length;
+          const dx = x - dragStartX;
+          const dy = y - dragStartY;
+
+          if (!dragLockedAxis && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
+            dragLockedAxis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+          }
+          if (dragLockedAxis === "y") return;
+          if (dragLockedAxis === "x" && evt && evt.cancelable) evt.preventDefault();
+
+          dragDeltaX = dx;
+          const activeBase = (currentHeroIdx === 0 && dragDeltaX > 0) ? nSlides : currentHeroIdx;
+          baseTrackPos = activeBase;
+          track.style.transform = `translateX(calc(-${activeBase * 100}% + ${dragDeltaX}px))`;
+        };
+
+        const endDrag = () => {
+          if (!isDragging) return;
+          isDragging = false;
+          finishHeroSwipe(dragDeltaX, baseTrackPos);
+        };
+
+        slider.addEventListener("pointerenter", (e) => {
+          if (e.pointerType !== "mouse") return;
+          heroMouseHovering = true;
+          heroPaused = true;
+          clearTimeout(heroAutoTimer);
+        });
+        slider.addEventListener("pointerleave", (e) => {
+          if (e.pointerType !== "mouse") return;
+          heroMouseHovering = false;
+          if (!isDragging && !isWheeling) {
+            heroPaused = false;
+            scheduleHeroSlide();
+          }
+        });
+        slider.addEventListener("mousedown", (e) => {
+          if (e.button !== 0) return;
+          beginDrag(e.clientX, e.clientY);
+        });
+        window.addEventListener("mousemove", (e) => moveDrag(e.clientX, e.clientY, e));
+        window.addEventListener("mouseup", endDrag);
+
+        slider.addEventListener("touchstart", (e) => {
+          const t = e.touches[0];
+          heroMouseHovering = false;
+          beginDrag(t.clientX, t.clientY);
+        }, { passive: true });
+        slider.addEventListener("touchmove", (e) => {
+          const t = e.touches[0];
+          moveDrag(t.clientX, t.clientY, e);
+        }, { passive: false });
+        slider.addEventListener("touchend", endDrag, { passive: true });
+        slider.addEventListener("touchcancel", endDrag, { passive: true });
+
+        slider.addEventListener("wheel", (e) => {
+          const nSlides = HERO_SLIDES.length;
+          if (nSlides <= 1) return;
+          if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || e.deltaX === 0) return;
+
+          e.preventDefault();
+          if (Date.now() < wheelCooldownUntil) return;
+
+          if (!isWheeling) {
+            clearTimeout(heroAutoTimer);
+            clearTimeout(heroSnapTimer);
+            isWheeling = true;
+            heroPaused = true;
+            wheelDeltaX = 0;
+            wheelBasePos = currentHeroIdx;
+            track.style.transition = "none";
+            track.style.transform = `translateX(-${wheelBasePos * 100}%)`;
+          }
+
+          const maxPull = (slider.clientWidth || 400) * 0.95;
+          wheelDeltaX = Math.max(-maxPull, Math.min(maxPull, wheelDeltaX - e.deltaX));
+          wheelBasePos = (currentHeroIdx === 0 && wheelDeltaX > 0) ? nSlides : currentHeroIdx;
+          track.style.transform = `translateX(calc(-${wheelBasePos * 100}% + ${wheelDeltaX}px))`;
+
+          clearTimeout(wheelEndTimer);
+          wheelEndTimer = setTimeout(() => {
+            isWheeling = false;
+            wheelCooldownUntil = Date.now() + 420;
+            finishHeroSwipe(wheelDeltaX, wheelBasePos);
+            wheelDeltaX = 0;
+          }, 120);
+        }, { passive: false });
+      }
+    }
+
+    function goToHeroSlide(idx) {
+      const track = document.getElementById("hero-track");
+      const n = HERO_SLIDES.length;
+      if (!track || n <= 1) return;
+
+      clearTimeout(heroAutoTimer);
+      clearTimeout(heroSnapTimer);
+      currentHeroIdx = (idx + n) % n;
+
+      track.style.transition = "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
+      track.style.transform = `translateX(-${currentHeroIdx * 100}%)`;
+      updateHeroDots(currentHeroIdx);
+      applyHeroMediaState(currentHeroIdx);
+    }
+
+    function advanceHeroSlide(forceManual = false) {
+      const track = document.getElementById("hero-track");
+      const n = HERO_SLIDES.length;
+      if (!track || n <= 1 || (heroPaused && !forceManual)) return;
+
+      clearTimeout(heroAutoTimer);
+      clearTimeout(heroSnapTimer);
+      const nextPos = currentHeroIdx + 1;
+
+      track.style.transition = "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)";
+      track.style.transform = `translateX(-${nextPos * 100}%)`;
+
+      if (nextPos === n) {
+        updateHeroDots(0);
+        currentHeroIdx = 0;
+
+        heroSnapTimer = setTimeout(() => {
+          track.style.transition = "none";
+          track.style.transform = "translateX(0%)";
+          applyHeroMediaState(0);
+        }, 440);
+      } else {
+        currentHeroIdx = nextPos;
+        updateHeroDots(currentHeroIdx);
+        applyHeroMediaState(currentHeroIdx);
+      }
+    }
+
+    function updateHeroDots(activeIdx) {
+      const n = HERO_SLIDES.length;
+      for (let i = 0; i < n; i++) {
+        const d = document.getElementById("hero-dot-" + i);
+        if (d) d.className = i === activeIdx ? "w-2.5 h-2.5 rounded-full bg-[#2B4712] transition" : "w-2.5 h-2.5 rounded-full bg-[#1E201D]/20 hover:bg-[#1E201D]/40 transition";
+      }
+    }
+
+    function applyHeroMediaState(trackPosition) {
+      const track = document.getElementById("hero-track");
+      const n = HERO_SLIDES.length;
+      if (!track) return;
+
+      clearTimeout(heroAutoTimer);
+      const realIdx = trackPosition % n;
+      const slide = HERO_SLIDES[realIdx];
+      let activeHasVideo = false;
+
+      Array.from(track.children).forEach((child, i) => {
+        const v = child.querySelector("video");
+        const playBtn = child.querySelector(".hero-play-btn");
+        if (!v) return;
+
+        clearTimeout(v._postSlideTimer);
+        clearTimeout(v._probeTimer);
+        v.onended = null;
+        v.onplaying = null;
+        v.onpause = null;
+        v.onerror = null;
+
+        if (i === trackPosition) {
+          activeHasVideo = true;
+          v._isActiveHero = true;
+          v.muted = true;
+          v.defaultMuted = true;
+          v.volume = 0;
+          v.playsInline = true;
+
+          if (v.readyState >= 1 && v.currentTime > 0.1) {
+            try { v.currentTime = 0; } catch (_) {}
+          }
+
+          const tryPlay = () => {
+            if (!v._isActiveHero || heroPaused) return;
+            v.muted = true;
+            v.defaultMuted = true;
+            v.volume = 0;
+            v.playsInline = true;
+            const p = v.play();
+            if (p && p.then) {
+              p.then(() => {
+                v.dataset.isPlaying = "true";
+                setHeroPlayBtnVisible(playBtn, false);
+                clearTimeout(v._probeTimer);
+                clearTimeout(heroAutoTimer);
+              }).catch(() => {
+                v.dataset.isPlaying = "false";
+                if (v.readyState >= 2) {
+                  setHeroPlayBtnVisible(playBtn, true);
                 }
-              } else if (playBtn) {
-                playBtn.classList.add('visible');
-              }
-            });
-        }
-      }
+              });
+            }
+          };
 
-      function activateCurrentSlideMedia() {
-        stopOtherMedia(currentIndex);
+          v.onplaying = () => {
+            v.dataset.isPlaying = "true";
+            setHeroPlayBtnVisible(playBtn, false);
+            clearTimeout(v._probeTimer);
+            clearTimeout(heroAutoTimer);
+          };
+          v.onpause = () => {
+            v.dataset.isPlaying = "false";
+          };
+          v.onended = () => {
+            v.dataset.isPlaying = "false";
+            if (!heroPaused) advanceHeroSlide();
+          };
+          v.onerror = () => {
+            v.dataset.isPlaying = "false";
+            clearTimeout(v._probeTimer);
+            setHeroPlayBtnVisible(playBtn, false);
+            tryWebpFallback(v, slide && slide.src);
+            if (!heroPaused && v._isActiveHero && n > 1) {
+              clearTimeout(heroAutoTimer);
+              heroAutoTimer = setTimeout(advanceHeroSlide, 2500);
+            }
+          };
 
-        const activeSlide = slides[currentIndex];
-        const video = activeSlide.querySelector('video');
-        const playBtn = activeSlide.querySelector('.video-play-btn');
-        const errorMsg = activeSlide.querySelector('.video-error-msg');
+          v.addEventListener("loadedmetadata", tryPlay, { once: true });
+          v.addEventListener("loadeddata", tryPlay, { once: true });
+          v.addEventListener("canplay", tryPlay, { once: true });
 
-        if (video) {
-          if (video.currentTime > 0 && video.ended) {
-            video.currentTime = 0;
-          }
-          attemptPlayVideo(video, playBtn, errorMsg, false);
+          // Attempt immediately + right after the 420ms slide transition finishes entering the screen
+          tryPlay();
+          v._postSlideTimer = setTimeout(tryPlay, 450);
+
+          // If OS (e.g. Low Power Mode) still blocks autoplay after buffering, check .webp fallback and show play button
+          v._probeTimer = setTimeout(() => {
+            if (v._isActiveHero && (v.paused || v.dataset.isPlaying !== "true")) {
+              setHeroPlayBtnVisible(playBtn, true);
+              tryWebpFallback(v, slide && slide.src);
+            }
+          }, 1200);
         } else {
-          imageTimer = setTimeout(nextSlide, IMAGE_DURATION);
-        }
-      }
-
-      // 5. Navigate to slide (looping)
-      function goToSlide(index) {
-        currentIndex = ((index % totalSlides) + totalSlides) % totalSlides;
-        track.style.transform = `translateX(-${currentIndex * 100}%)`;
-
-        dots.forEach((dot, idx) => {
-          dot.classList.toggle('active', idx === currentIndex);
-        });
-
-        activateCurrentSlideMedia();
-      }
-
-      function nextSlide() {
-        goToSlide(currentIndex + 1);
-      }
-
-      function prevSlide() {
-        goToSlide(currentIndex - 1);
-      }
-
-      // 6. Manual Drag / Touch Swipe
-      viewport.addEventListener('pointerdown', (e) => {
-        if (e.pointerType === 'mouse' && e.button !== 0) return;
-
-        isDragging = true;
-        startX = e.clientX;
-        currentDeltaX = 0;
-        viewport.classList.add('is-dragging');
-
-        if (imageTimer) {
-          clearTimeout(imageTimer);
-          imageTimer = null;
-        }
-      });
-
-      window.addEventListener('pointermove', (e) => {
-        if (!isDragging) return;
-        currentDeltaX = e.clientX - startX;
-
-        const viewportWidth = viewport.offsetWidth;
-        const basePercent = -currentIndex * 100;
-        const dragPercent = (currentDeltaX / viewportWidth) * 100;
-        track.style.transform = `translateX(${basePercent + dragPercent}%)`;
-      });
-
-      function endDrag() {
-        if (!isDragging) return;
-        isDragging = false;
-        viewport.classList.remove('is-dragging');
-
-        const delta = currentDeltaX;
-        currentDeltaX = 0;
-
-        if (delta <= -SWIPE_THRESHOLD) {
-          nextSlide();
-        } else if (delta >= SWIPE_THRESHOLD) {
-          prevSlide();
-        } else {
-          track.style.transform = `translateX(-${currentIndex * 100}%)`;
-          const activeSlide = slides[currentIndex];
-          const activeVideo = activeSlide.querySelector('video');
-          if (!activeVideo) {
-            imageTimer = setTimeout(nextSlide, IMAGE_DURATION);
+          v._isActiveHero = false;
+          v.dataset.isPlaying = "false";
+          setHeroPlayBtnVisible(playBtn, false);
+          if (!v.paused) v.pause();
+          if (v.readyState >= 2 && v.currentTime > 0.1) {
+            try { v.currentTime = 0; } catch (_) {}
           }
         }
-      }
-
-      window.addEventListener('pointerup', endDrag);
-      window.addEventListener('pointercancel', endDrag);
-
-      // 7. Tap, click, OR slide anywhere to play the video if it isn't playing yet
-      function playActiveVideoOnGesture() {
-        const activeSlide = slides[currentIndex];
-        const activeVideo = activeSlide.querySelector('video');
-        const playBtn = activeSlide.querySelector('.video-play-btn');
-        const errorMsg = activeSlide.querySelector('.video-error-msg');
-
-        if (activeVideo && (activeVideo.paused || activeVideo.dataset.isPlaying !== 'true')) {
-          attemptPlayVideo(activeVideo, playBtn, errorMsg, true);
-        }
-      }
-
-      document.addEventListener('touchend', playActiveVideoOnGesture, { passive: true });
-      document.addEventListener('click', playActiveVideoOnGesture);
-
-      // Keyboard arrow support
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight') nextSlide();
-        if (e.key === 'ArrowLeft') prevSlide();
       });
 
-      // Start on Slide 1
-      goToSlide(0);
-    })();
+      if (!activeHasVideo && !heroPaused && n > 1) {
+        heroAutoTimer = setTimeout(advanceHeroSlide, 2500);
+      }
+    }
+
+    function scheduleHeroSlide() {
+      const track = document.getElementById("hero-track");
+      const n = HERO_SLIDES.length;
+      if (!track || n <= 1) return;
+      clearTimeout(heroAutoTimer);
+
+      const activeEl = track.children[currentHeroIdx];
+      const v = activeEl ? activeEl.querySelector("video") : null;
+      const playBtn = activeEl ? activeEl.querySelector(".hero-play-btn") : null;
+
+      if (v) {
+        if (v.ended) advanceHeroSlide();
+        else if (v.paused || v.dataset.isPlaying !== "true") {
+          v.muted = true;
+          v.defaultMuted = true;
+          v.volume = 0;
+          v.playsInline = true;
+          v.play().then(() => {
+            v.dataset.isPlaying = "true";
+            setHeroPlayBtnVisible(playBtn, false);
+          }).catch(() => {
+            setHeroPlayBtnVisible(playBtn, true);
+          });
+        }
+      } else {
+        heroAutoTimer = setTimeout(advanceHeroSlide, 2500);
+      }
+    }
+
+    // Fallback unlock if the phone's OS (e.g. Low Power Mode) blocked initial autoplay
+    function playActiveHeroVideoOnGesture() {
+      const track = document.getElementById("hero-track");
+      if (!track || heroPaused) return;
+      const activeEl = track.children[currentHeroIdx];
+      const v = activeEl ? activeEl.querySelector("video") : null;
+      const playBtn = activeEl ? activeEl.querySelector(".hero-play-btn") : null;
+      if (v && (v.paused || v.dataset.isPlaying !== "true")) {
+        v.muted = true;
+        v.defaultMuted = true;
+        v.volume = 0;
+        v.playsInline = true;
+        v.play().then(() => {
+          v.dataset.isPlaying = "true";
+          setHeroPlayBtnVisible(playBtn, false);
+        }).catch(() => {});
+      }
+    }
+    document.addEventListener("touchend", playActiveHeroVideoOnGesture, { passive: true });
+    document.addEventListener("click", playActiveHeroVideoOnGesture);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) scheduleHeroSlide();
+    });
+
+    function openMenuOverviewModal() { const m = document.getElementById("menu-overview-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
+    function closeMenuOverviewModal() { const m = document.getElementById("menu-overview-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
+
+    function handleSearch(val) { searchQuery = val.trim().toLowerCase(); renderMenu(); }
+    function renderCategories() {
+      document.getElementById("category-tabs").innerHTML = CATEGORIES.map(cat => `
+        <button onclick="setCategory('${cat}')" class="px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition ${
+          activeCategory === cat ? "bg-[#2B4712] text-[#FAFBF6] shadow-sm" : "bg-transparent text-[#1E201D] hover:bg-[#FAFBF6]/80"
+        }">${cat}</button>`).join("");
+    }
+    function setCategory(cat) { activeCategory = cat; renderCategories(); renderMenu(); }
+
+    function renderMenu() {
+      const grid = document.getElementById("menu-grid");
+      if (activeCategory === "Snacks" && !searchQuery && !MENU_ITEMS.some(i => i.category === "Snacks")) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-12 text-center border border-[#1E201D]/10 shadow-sm"><p class="font-brand font-semibold text-3xl text-[#496F1A] tracking-wide mb-2">COMING SOON</p><p class="text-base font-normal text-[#1E201D]/75 lowercase">something sweet is baking in piu’s kitchen</p></div>`;
+        return;
+      }
+      let filtered = activeCategory === "All" ? [...MENU_ITEMS] : MENU_ITEMS.filter(i => i.category === activeCategory);
+      if (searchQuery) filtered = filtered.filter(i => i.name.toLowerCase().includes(searchQuery));
+      filtered.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white/80 rounded-3xl p-12 text-center border border-[#1E201D]/10"><p class="font-brand font-semibold text-2xl text-[#1E201D] mb-1">No menu items found</p><p class="text-sm font-normal text-[#1E201D]/70">Try searching for "matcha", "coffee", or "chocolate"</p></div>`;
+        return;
+      }
+
+      const byRequestMode = isWeekendByRequest();
+      const btnText = byRequestMode ? "By Request" : "+ Order";
+
+      grid.innerHTML = filtered.map(item => {
+        const isSoldOut = item.soldOut;
+        const badgeHTML = isSoldOut
+          ? { text: "SOLD OUT", cls: "bg-[#1E201D]/85 text-[#FAFBF6]" }
+          : (item.badge ? { text: item.badge, cls: normalizeBadgeColor(item.badgeColor) } : null);
+        const cardInteractive = isSoldOut
+          ? "opacity-80 cursor-not-allowed"
+          : "cursor-pointer hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl hover:border-[#82B330] transition-all duration-200";
+        const cardClick = isSoldOut ? "" : `onclick="openItemModal(${item.id})"`;
+
+        return `
+          <div ${cardClick} class="bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm border border-[#1E201D]/10 flex flex-row-reverse sm:flex-col items-center sm:items-stretch justify-between sm:justify-start p-3.5 sm:p-0 gap-3.5 sm:gap-0 ${cardInteractive}">
+            <div class="w-24 sm:w-full shrink-0 flex flex-col items-center">
+              <div class="relative w-24 h-24 sm:w-full sm:h-auto aspect-square rounded-2xl sm:rounded-none bg-[#E8F0DA] flex items-center justify-center overflow-hidden">
+                ${item.image ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover ${isSoldOut ? "grayscale opacity-60" : ""}" />` : `<span class="text-4xl sm:text-5xl">🍵</span>`}
+                ${badgeHTML ? `<span class="hidden sm:inline-block absolute top-3 right-3 ${badgeHTML.cls} text-xs font-semibold px-3 py-1 rounded-full tracking-wide shadow-sm">${badgeHTML.text}</span>` : ""}
+              </div>
+              ${isSoldOut
+                ? `<span class="sm:hidden -mt-3.5 relative z-10 bg-[#1E201D]/15 text-[#1E201D]/60 text-xs font-semibold px-4 py-1.5 rounded-full select-none">Sold Out</span>`
+                : `<button type="button" onclick="event.stopPropagation(); openItemModal(${item.id})" class="sm:hidden -mt-3.5 relative z-10 bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] text-xs font-semibold px-4 py-1.5 rounded-full shadow-sm transition">${btnText}</button>`}
+            </div>
+            <div class="flex-1 min-w-0 sm:p-5 flex flex-col justify-between">
+              <div>
+                ${badgeHTML ? `<span class="sm:hidden inline-block ${badgeHTML.cls} text-[10px] font-semibold px-2.5 py-0.5 rounded-full tracking-wide mb-1">${badgeHTML.text}</span>` : ""}
+                <h3 class="font-medium text-lg sm:text-xl leading-snug mb-1.5 text-[#1E201D]">${item.name}</h3>
+                <p class="font-normal text-sm sm:text-base text-[#1E201D]/75 line-clamp-2 sm:line-clamp-none mb-3 sm:mb-5 leading-relaxed">${item.desc}</p>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-base sm:text-lg text-[#496F1A]">${formatRp(item.basePrice)}</span>
+                ${isSoldOut
+                  ? `<span class="hidden sm:inline-block bg-[#1E201D]/15 text-[#1E201D]/50 text-sm font-semibold px-4 py-2 rounded-full cursor-not-allowed select-none">Sold Out</span>`
+                  : `<button type="button" onclick="event.stopPropagation(); openItemModal(${item.id})" class="hidden sm:inline-block bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] text-sm font-semibold px-4 py-2 rounded-full transition">${btnText}</button>`}
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function setModalPhoto(item) {
+      const wrap = document.getElementById("modal-img-wrap");
+      const img = document.getElementById("modal-img");
+      if (item && item.image) {
+        img.src = item.image;
+        img.alt = item.name;
+        wrap.classList.remove("hidden");
+      } else {
+        wrap.classList.add("hidden");
+      }
+    }
+
+    function openItemModal(id) {
+      currentItem = MENU_ITEMS.find(i => i.id === id);
+      if (!currentItem || currentItem.soldOut) return;
+      trackEvent("item_click", currentItem.name);
+
+      if (isWeekendByRequest()) {
+        openWeekendModal(currentItem.name);
+        return;
+      }
+
+      editingCartIndex = null;
+      const firstAvailMilk = MILKS.findIndex(m => !m.soldOut);
+      selectedMilk = firstAvailMilk !== -1 ? firstAvailMilk : 0;
+      selectedSugar = "Normal";
+      itemQty = 1;
+      document.getElementById("item-note").value = "";
+      document.getElementById("modal-title").textContent = currentItem.name;
+      document.getElementById("modal-desc").textContent = currentItem.desc;
+      document.getElementById("modal-qty").textContent = itemQty;
+      setModalPhoto(currentItem);
+
+      renderModalOptions();
+      const modal = document.getElementById("item-modal");
+      modal.classList.remove("hidden"); modal.classList.add("flex");
+    }
+
+    function editCartItem(idx) {
+      const cartEntry = cart[idx];
+      if (!cartEntry) return;
+      currentItem = MENU_ITEMS.find(i => i.id === cartEntry.itemId || i.name === cartEntry.name);
+      if (!currentItem) return;
+
+      editingCartIndex = idx;
+      if (currentItem.hasMilk && cartEntry.milk) {
+        const milkIdx = MILKS.findIndex(m => m.name === cartEntry.milk && !m.soldOut);
+        const firstAvail = MILKS.findIndex(m => !m.soldOut);
+        selectedMilk = milkIdx !== -1 ? milkIdx : (firstAvail !== -1 ? firstAvail : 0);
+      } else selectedMilk = 0;
+
+      selectedSugar = cartEntry.sugar || "Normal";
+      itemQty = cartEntry.qty || 1;
+      document.getElementById("item-note").value = cartEntry.note || "";
+      document.getElementById("modal-title").textContent = currentItem.name;
+      document.getElementById("modal-desc").textContent = currentItem.desc;
+      document.getElementById("modal-qty").textContent = itemQty;
+      setModalPhoto(currentItem);
+
+      closeCartModal();
+      renderModalOptions();
+      const modal = document.getElementById("item-modal");
+      modal.classList.remove("hidden"); modal.classList.add("flex");
+    }
+
+    function closeItemModal() {
+      editingCartIndex = null;
+      const modal = document.getElementById("item-modal");
+      modal.classList.add("hidden"); modal.classList.remove("flex");
+    }
+
+    function changeQty(delta) {
+      itemQty = Math.max(1, itemQty + delta);
+      document.getElementById("modal-qty").textContent = itemQty;
+      document.getElementById("modal-price").textContent = formatRp(calculateCurrentPrice());
+    }
+
+    function renderModalOptions() {
+      const milkSec = document.getElementById("milk-section");
+      const addBtn = document.getElementById("modal-add-btn");
+      const iceBox = document.getElementById("ice-info-box");
+      let noMilkAvailable = false;
+
+      if (currentItem.isSnack) iceBox.classList.add("hidden");
+      else iceBox.classList.remove("hidden");
+
+      if (currentItem.hasMilk) {
+        milkSec.classList.remove("hidden");
+        noMilkAvailable = MILKS.every(m => m.soldOut);
+        document.getElementById("milk-options").innerHTML = MILKS.map((m, idx) => m.soldOut
+          ? `<button disabled class="w-full text-left p-3.5 rounded-2xl border border-[#1E201D]/10 bg-[#1E201D]/5 opacity-55 cursor-not-allowed flex items-center justify-between"><div><div class="font-medium text-base sm:text-lg line-through">${m.name}</div><div class="text-sm font-normal text-[#1E201D]/70">${m.note}</div></div><span class="text-xs font-semibold uppercase tracking-wider bg-[#1E201D]/15 text-[#1E201D]/70 px-2.5 py-0.5 rounded-full">Sold Out</span></button>`
+          : `<button onclick="selectedMilk=${idx}; renderModalOptions()" class="w-full text-left p-3.5 rounded-2xl border transition ${selectedMilk === idx ? "bg-[#E8F0DA] border-[#496F1A] ring-1 ring-[#496F1A]" : "bg-white border-[#1E201D]/10"}"><div class="font-medium text-base sm:text-lg text-[#1E201D]">${m.name}</div><div class="text-sm font-normal text-[#1E201D]/75">${m.note}</div></button>`
+        ).join("");
+      } else milkSec.classList.add("hidden");
+
+      if (noMilkAvailable) {
+        addBtn.disabled = true; addBtn.textContent = "Milk Sold Out";
+        addBtn.className = "bg-[#1E201D]/20 text-[#1E201D]/50 font-semibold px-7 py-3.5 rounded-full cursor-not-allowed text-base";
+      } else {
+        addBtn.disabled = false; addBtn.textContent = editingCartIndex !== null ? "Update Order" : "+ Add to Order";
+        addBtn.className = "bg-[#2B4712] hover:bg-[#496F1A] text-[#FAFBF6] font-semibold px-7 py-3.5 rounded-full transition text-base";
+      }
+
+      const sugarSec = document.getElementById("sugar-section"), sugarNote = document.getElementById("sugar-note");
+      if (currentItem.sugarType !== "none") {
+        sugarSec.classList.remove("hidden");
+        document.getElementById("sugar-options").innerHTML = SUGARS.map(s => `
+          <button onclick="selectedSugar='${s}'; renderModalOptions()" class="flex-1 py-3 px-3 rounded-xl border text-sm sm:text-base font-semibold transition ${selectedSugar === s ? "bg-[#2B4712] text-[#FAFBF6] border-[#2B4712]" : "bg-white border-[#1E201D]/10 text-[#1E201D]"}">${s}</button>`).join("");
+        if (selectedSugar === "No Sugar" && NO_SUGAR_NOTES[currentItem.sugarType]) {
+          sugarNote.textContent = NO_SUGAR_NOTES[currentItem.sugarType]; sugarNote.classList.remove("hidden");
+        } else sugarNote.classList.add("hidden");
+      } else sugarSec.classList.add("hidden");
+
+      const coffeeNote = document.getElementById("coffee-note");
+      if (currentItem.isCoffee) coffeeNote.classList.remove("hidden"); else coffeeNote.classList.add("hidden");
+      document.getElementById("modal-price").textContent = formatRp(calculateCurrentPrice());
+    }
+
+    function calculateCurrentPrice() { return currentItem.basePrice * itemQty; }
+
+    function addToCart() {
+      if (currentItem.hasMilk && MILKS[selectedMilk]?.soldOut) return;
+      const noteVal = document.getElementById("item-note").value.trim();
+      const wasEditing = editingCartIndex !== null;
+
+      const entry = {
+        itemId: currentItem.id, name: currentItem.name, qty: itemQty,
+        milk: currentItem.hasMilk ? MILKS[selectedMilk].name : null,
+        sugar: currentItem.sugarType !== "none" ? selectedSugar : null,
+        isSnack: Boolean(currentItem.isSnack), note: noteVal, price: calculateCurrentPrice()
+      };
+
+      if (wasEditing) cart[editingCartIndex] = entry;
+      else {
+        cart.push(entry);
+        trackEvent("add_to_cart", currentItem.name);
+      }
+      saveCartState();
+      closeItemModal();
+      updateCartUI();
+      if (wasEditing) openCartModal();
+    }
+
+    function removeFromCart(idx) {
+      cart.splice(idx, 1);
+      saveCartState();
+      updateCartUI();
+      renderCartModal();
+    }
+
+    function updateCartUI() {
+      const total = cart.reduce((sum, i) => sum + i.price, 0);
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById("bar-count").textContent = count;
+      document.getElementById("bar-total").textContent = formatRp(total);
+      document.getElementById("floating-bar").classList.toggle("hidden", count === 0);
+    }
+
+    function openCartModal() {
+      if (cart.length > 0) trackEvent("view_cart");
+      renderCartModal();
+      const modal = document.getElementById("cart-modal");
+      modal.classList.remove("hidden"); modal.classList.add("flex");
+    }
+
+    function closeCartModal() {
+      const modal = document.getElementById("cart-modal");
+      modal.classList.add("hidden"); modal.classList.remove("flex");
+    }
+
+    function renderCartModal() {
+      const list = document.getElementById("cart-items-list");
+      const total = cart.reduce((sum, i) => sum + i.price, 0);
+      document.getElementById("cart-modal-total").textContent = formatRp(total);
+      if (cart.length === 0) {
+        list.innerHTML = `<p class="text-center font-normal text-[#1E201D]/60 py-8">your order is empty—pick something from the menu</p>`;
+        return;
+      }
+      list.innerHTML = cart.map((item, idx) => {
+        const details = [item.milk, item.sugar].filter(Boolean).join(" • ");
+        return `
+          <div class="p-3.5 rounded-2xl border border-[#1E201D]/10 flex justify-between items-start gap-3">
+            <div class="min-w-0 flex-1">
+              <p class="font-medium text-base text-[#1E201D]">${item.qty}x ${item.name}</p>
+              ${details ? `<p class="text-xs font-normal text-[#1E201D]/70">${details}</p>` : ""}
+              ${!item.isSnack ? `<p class="text-xs font-normal text-[#1E201D]/60 mt-0.5">🧊 2 large square ice cubes (separate)</p>` : ""}
+              ${item.note ? `<p class="text-xs font-normal text-[#2B4712] bg-[#F6DFC9]/80 px-2.5 py-1 rounded-lg mt-1.5 inline-block break-words">📝 Note: ${item.note}</p>` : ""}
+              <p class="text-sm font-bold text-[#496F1A] mt-1.5">${formatRp(item.price)}</p>
+            </div>
+            <div class="flex flex-col items-end gap-1.5 shrink-0">
+              <button onclick="editCartItem(${idx})" class="text-xs font-semibold text-[#1E201D] bg-[#E8F0DA] hover:bg-[#82B330]/35 px-2.5 py-1 rounded-full transition">Edit</button>
+              <button onclick="removeFromCart(${idx})" class="text-xs font-semibold text-red-700 hover:underline px-1">Remove</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function selectDelivery(option, skipSave = false) {
+      selectedDelivery = option;
+      document.getElementById("delivery-error").classList.add("hidden");
+      const activeCls = "text-left px-3 py-2 rounded-xl border border-[#496F1A] bg-[#E8F0DA] ring-1 ring-[#496F1A] font-semibold transition";
+      const normalCls = "text-left px-3 py-2 rounded-xl border border-[#1E201D]/15 bg-white hover:border-[#82B330] font-semibold transition";
+      document.getElementById("delivery-pickup").className = option === "Self Pick-up" ? activeCls : normalCls;
+      document.getElementById("delivery-courier").className = option.includes("GoSend") ? activeCls : normalCls;
+      if (!skipSave) saveCartState();
+    }
+
+    function sendWhatsApp() {
+      if (cart.length === 0) return;
+      if (!selectedDelivery) {
+        document.getElementById("delivery-error").classList.remove("hidden");
+        return;
+      }
+
+      const total = cart.reduce((sum, i) => sum + i.price, 0);
+      const note = document.getElementById("customer-note").value.trim();
+      const orderCode = "PIU-" + Math.floor(1000 + Math.random() * 9000);
+
+      trackEvent("wa_click", orderCode);
+
+      let lines = [`hi ${BRAND_NAME}! i'd like to order (Order #${orderCode}):\n`];
+      cart.forEach((item, idx) => {
+        lines.push(`${idx + 1}. *${item.qty}x ${item.name}* (${formatRp(item.price)})`);
+        if (item.milk) lines.push(`   - Milk: ${item.milk}`);
+        if (item.sugar) lines.push(`   - Sugar: ${item.sugar}`);
+        if (!item.isSnack) lines.push(`   - Ice: 2 large cubes (separate)`);
+        if (item.note) lines.push(`   - Note: ${item.note}`);
+        lines.push("");
+      });
+      lines.push(`*Delivery:* ${selectedDelivery}`);
+      if (note) lines.push(`*Note:* ${note}`);
+      lines.push(`\n*Total: ${formatRp(total)}*`);
+
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+    }
+
+    function openDirectWhatsApp() {
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`hi ${BRAND_NAME}! i have a question about an order`)}`, "_blank");
+    }
+
+    function renderOpeningHours() {
+      const jsDays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const todayName = jsDays[getWibNow().getDay()];
+      const todayEntry = OPENING_SCHEDULE.find(s => s.day === todayName);
+      document.getElementById("today-label").textContent = `Today · ${todayName}`;
+      document.getElementById("today-hours").textContent = todayEntry.hours;
+
+      document.getElementById("hours-list").innerHTML = OPENING_SCHEDULE.map(entry => `
+        <div class="rounded-xl px-5 py-3 flex items-center justify-between text-sm md:text-base border ${entry.day === todayName ? "bg-[#FAFBF6] border-[#496F1A]/40 font-semibold text-[#1E201D]" : "bg-[#FAFBF6]/70 border-[#1E201D]/5 font-normal text-[#1E201D]/75"}">
+          <span>${entry.day}</span>
+          <span class="${entry.hours.includes('request') ? 'text-xs md:text-sm font-normal italic text-[#496F1A] text-right' : ''}">${entry.hours}</span>
+        </div>`).join("");
+
+      const popList = document.getElementById("status-hours-list");
+      if (popList) {
+        popList.innerHTML = OPENING_SCHEDULE.map(entry => {
+          const isToday = entry.day === todayName;
+          const isReq = entry.hours.includes("request");
+          return `
+            <div class="rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 text-xs sm:text-sm border ${isToday ? "bg-[#E8F0DA] border-[#496F1A]/40 font-semibold text-[#1E201D]" : "bg-white border-[#1E201D]/5 font-normal text-[#1E201D]/75"}">
+              <span class="shrink-0">${entry.day}${isToday ? ' <span class="text-[10px] uppercase tracking-wider text-[#496F1A] font-semibold">• Today</span>' : ""}</span>
+              <span class="${isReq ? 'text-[11px] font-medium italic text-[#496F1A] text-right' : 'text-right'}">${isReq ? "by request" : entry.hours}</span>
+            </div>`;
+        }).join("");
+      }
+    }
+
+    function toggleHours() {
+      document.getElementById("hours-list").classList.toggle("hidden");
+      document.getElementById("hours-chevron").classList.toggle("rotate-180");
+    }
+
+    function updateStoreStatus() {
+      const dot = document.getElementById("status-dot"), text = document.getElementById("status-text");
+      if (!statusLoaded) {
+        dot.className = "w-2 h-2 rounded-full bg-[#1E201D]/25 animate-pulse shrink-0";
+        text.textContent = "Checking...";
+        text.className = "text-[#1E201D]/60 text-[11px] sm:text-xs font-semibold whitespace-nowrap";
+        return;
+      }
+
+      const setOpen = () => {
+        dot.className = "w-2 h-2 rounded-full bg-[#496F1A] animate-pulse shrink-0";
+        text.textContent = "Open";
+        text.className = "text-[#2B4712] text-[11px] sm:text-xs font-semibold whitespace-nowrap";
+      };
+      const setClosed = () => {
+        dot.className = "w-2 h-2 rounded-full bg-[#1E201D]/50 shrink-0";
+        text.textContent = "Closed";
+        text.className = "text-[#1E201D]/70 text-[11px] sm:text-xs font-semibold whitespace-nowrap";
+      };
+
+      if (MANUAL_STORE_STATUS === "closed") { renderMenu(); return setClosed(); }
+      if (MANUAL_STORE_STATUS === "open") { renderMenu(); return setOpen(); }
+
+      const wibDate = getWibNow();
+      const day = wibDate.getDay(), hour = wibDate.getHours();
+      const isWeekend = (day === 0 || day === 6);
+
+      if (!isWeekend && hour >= 10 && hour < 22) setOpen();
+      else if (isWeekend) {
+        dot.className = "w-2 h-2 rounded-full bg-[#EDA5BA] shrink-0";
+        text.textContent = "Sat / Sun: By Request";
+        text.className = "text-[#1E201D] text-[11px] sm:text-xs font-semibold whitespace-nowrap";
+      } else setClosed();
+      renderMenu();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeItemModal();
+        closeCartModal();
+        closeMenuOverviewModal();
+        closeWeekendModal();
+        closeStatusHours();
+      }
+    });
+
+    setInterval(() => {
+      if (!document.hidden) loadLiveBackend();
+    }, 15000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) loadLiveBackend();
+    });
+
+    // INITIALIZE ALL (render hero immediately so mobile autoplay runs on first load)
+    renderCategories();
+    renderMenu();
+    renderRePiu();
+    requestAnimationFrame(() => initRePiuSlider());
+    renderOpeningHours();
+    updateStoreStatus();
+    loadCartState();
+    heroLoaded = true;
+    renderHeroSlider();
+    loadLiveBackend();
+    setTimeout(() => {
+      if (!statusLoaded) { statusLoaded = true; updateStoreStatus(); }
+    }, 2000);
+
+    if (!sessionStorage.getItem("piu_visited")) {
+      sessionStorage.setItem("piu_visited", "1");
+      trackEvent("visit");
+    }
+
+    window.addEventListener("load", () => {
+      measureRePiuBounds();
+    });
   </script>
 </body>
 </html>
