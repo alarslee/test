@@ -378,7 +378,6 @@
       let isDragging = false;
       let startX = 0;
       let currentDeltaX = 0;
-      let lastTapTime = 0;
 
       // 1. Create Pagination Dots
       const dots = slides.map((_, idx) => {
@@ -400,18 +399,27 @@
         const errorMsg = slide.querySelector('.video-error-msg');
         if (!video) return;
 
+        video.dataset.isPlaying = 'false';
+
         video.addEventListener('playing', () => {
+          video.dataset.isPlaying = 'true';
           if (playBtn) playBtn.classList.remove('visible');
           if (errorMsg) errorMsg.classList.remove('visible');
         });
 
+        video.addEventListener('pause', () => {
+          video.dataset.isPlaying = 'false';
+        });
+
         video.addEventListener('ended', () => {
+          video.dataset.isPlaying = 'false';
           if (currentIndex === idx) {
             nextSlide();
           }
         });
 
         video.addEventListener('error', () => {
+          video.dataset.isPlaying = 'false';
           if (playBtn) playBtn.classList.remove('visible');
           if (errorMsg) {
             errorMsg.innerHTML = 'Cannot play video.<br>Check file path or convert <b>tobeli-new.mp4</b> to H.264 MP4.';
@@ -435,6 +443,7 @@
           const playBtn = slide.querySelector('.video-play-btn');
           if (playBtn) playBtn.classList.remove('visible');
           if (video) {
+            video.dataset.isPlaying = 'false';
             video.pause();
             if (video.currentTime > 0) {
               video.currentTime = 0;
@@ -444,7 +453,7 @@
       }
 
       // 4. Play active slide media
-      function attemptPlayVideo(video, playBtn, errorMsg, fromUserTap) {
+      function attemptPlayVideo(video, playBtn, errorMsg, fromUserGesture) {
         video.muted = true;
         video.playsInline = true;
 
@@ -452,10 +461,12 @@
         if (playPromise !== undefined) {
           playPromise
             .then(() => {
+              video.dataset.isPlaying = 'true';
               if (playBtn) playBtn.classList.remove('visible');
             })
             .catch((err) => {
-              if (fromUserTap && err && err.name === 'NotSupportedError') {
+              video.dataset.isPlaying = 'false';
+              if (fromUserGesture && err && err.name === 'NotSupportedError') {
                 if (playBtn) playBtn.classList.remove('visible');
                 if (errorMsg) {
                   errorMsg.innerHTML = 'Video codec not supported on this phone.<br>Convert <b>tobeli-new.mp4</b> to H.264 MP4.';
@@ -537,7 +548,7 @@
         viewport.classList.remove('is-dragging');
 
         const delta = currentDeltaX;
-        currentDeltaX = 0; // Reset so future taps are never blocked
+        currentDeltaX = 0;
 
         if (delta <= -SWIPE_THRESHOLD) {
           nextSlide();
@@ -556,24 +567,20 @@
       window.addEventListener('pointerup', endDrag);
       window.addEventListener('pointercancel', endDrag);
 
-      // 7. Click / Tap ANYWHERE on the page to play the video
-      function playActiveVideoOnTap() {
-        const now = Date.now();
-        if (now - lastTapTime < 250) return; // Prevent double firing from touchend + click
-        lastTapTime = now;
-
+      // 7. Tap, click, OR slide anywhere to play the video if it isn't playing yet
+      function playActiveVideoOnGesture() {
         const activeSlide = slides[currentIndex];
         const activeVideo = activeSlide.querySelector('video');
         const playBtn = activeSlide.querySelector('.video-play-btn');
         const errorMsg = activeSlide.querySelector('.video-error-msg');
 
-        if (activeVideo && activeVideo.paused) {
+        if (activeVideo && (activeVideo.paused || activeVideo.dataset.isPlaying !== 'true')) {
           attemptPlayVideo(activeVideo, playBtn, errorMsg, true);
         }
       }
 
-      document.addEventListener('touchend', playActiveVideoOnTap, { passive: true });
-      document.addEventListener('click', playActiveVideoOnTap);
+      document.addEventListener('touchend', playActiveVideoOnGesture, { passive: true });
+      document.addEventListener('click', playActiveVideoOnGesture);
 
       // Keyboard arrow support
       document.addEventListener('keydown', (e) => {
